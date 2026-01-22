@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mesaideenergie.info - Calculez vos économies d'énergie</title>
+    <meta name="description" content="Découvrez combien vous pourriez économiser avec les subventions Klimabonus 2026. Jusqu'à €45,000 disponibles.">
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '26087407590843893');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=26087407590843893&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <style>
+        /* ============================================================================
+           RESET & BASE STYLES
+           ============================================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Colors from calculator */
+            --primary-blue: #2563eb;
+            --primary-dark: #1e40af;
+            --accent-cyan: #06b6d4;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --text-dark: #0f172a;
+            --text-gray: #64748b;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --shadow-lg: rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================================================================
+           NAVIGATION
+           ============================================================================ */
+        .nav {
+            background: var(--bg-white);
+            box-shadow: 0 2px 8px var(--shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .lang-switcher {
+            position: absolute;
+            right: 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            padding: 0.25rem 0.5rem;
+            border: 1px solid var(--bg-light);
+            background: transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+            color: var(--text-dark);
+        }
+
+        .lang-btn.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--primary-blue);
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            padding-left: 2rem;
+            border-left: 2px solid var(--bg-light);
+        }
+
+        .lang-btn {
+            padding: 0.25rem 0.5rem;
+            border: 1px solid var(--bg-light);
+            background: transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--primary-blue);
+        }
+
+        /* ============================================================================
+           HERO SECTION
+           ============================================================================ */
+        .hero {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 6rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: white;
+            color: var(--primary-blue);
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.125rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ============================================================================
+           TRUST INDICATORS
+           ============================================================================ */
+        .trust-section {
+            background: var(--bg-white);
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        .trust-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .trust-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            padding: 2rem;
+            background: var(--bg-light);
+            border-radius: 16px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .trust-icons {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-icon {
+            text-align: center;
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+
+        .icon-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* ============================================================================
+           HOW IT WORKS
+           ============================================================================ */
+        .how-it-works {
+            padding: 5rem 1.5rem;
+            background: var(--bg-light);
+        }
+
+        .how-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .how-container h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .step {
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .step p {
+            color: var(--text-gray);
+        }
+
+        .step-time {
+            display: inline-block;
+            background: var(--accent-cyan);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* ============================================================================
+           FINAL CTA
+           ============================================================================ */
+        .final-cta {
+            background: var(--bg-white);
+            padding: 5rem 1.5rem;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem;
+            background: var(--bg-gradient);
+            border-radius: 24px;
+            color: white;
+            box-shadow: 0 16px 48px var(--shadow-lg);
+        }
+
+        .cta-container h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-container p {
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .benefits-list {
+            list-style: none;
+            text-align: left;
+            max-width: 500px;
+            margin: 2rem auto;
+        }
+
+        .benefits-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        /* ============================================================================
+           FOOTER
+           ============================================================================ */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 3rem 1.5rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-logo {
+            height: 60px;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        /* ============================================================================
+           RESPONSIVE
+           ============================================================================ */
+        @media (max-width: 768px) {
+            .logo img {
+                height: 55px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .lang-switcher {
+                padding-left: 1rem;
+            }
+
+            .how-container h2 {
+                font-size: 1.75rem;
+            }
+
+            .cta-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .footer-logo {
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.png" alt="Mes Aides Energie Luxembourg">
+            </div>
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="fr">FR</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="lb">LB</button>
+                <button class="lang-btn" data-lang="pt">PT</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="hero.title">Arrêtez de Gaspiller €2,500 par an sur vos Factures d'Énergie</h1>
+            <p data-i18n="hero.subtitle">Découvrez combien l'État du Luxembourg vous doit en subventions Klimabonus 2026</p>
+            <a href="index.html" class="btn-primary" data-i18n="hero.cta">Calculer mes économies →</a>
+        </div>
+    </section>
+
+    <!-- Trust Indicators -->
+    <section class="trust-section">
+        <div class="trust-container">
+            <div class="trust-stats">
+                <div class="stat-card">
+                    <div class="stat-number" data-i18n="trust.stat1_number">€45,000</div>
+                    <div class="stat-label" data-i18n="trust.stat1_label">Subventions maximales disponibles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-i18n="trust.stat2_number">€12,250</div>
+                    <div class="stat-label" data-i18n="trust.stat2_label">Préfinancement - Pas d'avance de frais</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-i18n="trust.stat3_number">60%</div>
+                    <div class="stat-label" data-i18n="trust.stat3_label">Économies d'énergie possibles</div>
+                </div>
+            </div>
+
+            <div class="trust-icons">
+                <div class="trust-icon">
+                    <div class="icon-circle">☀️</div>
+                    <div class="icon-label" data-i18n="trust.icon1">Panneaux Solaires</div>
+                </div>
+                <div class="trust-icon">
+                    <div class="icon-circle">🔥</div>
+                    <div class="icon-label" data-i18n="trust.icon2">Pompes à Chaleur</div>
+                </div>
+                <div class="trust-icon">
+                    <div class="icon-circle">🏠</div>
+                    <div class="icon-label" data-i18n="trust.icon3">Isolation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="how-container">
+            <h2 data-i18n="howItWorks.title">Comment ça marche ?</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 data-i18n="howItWorks.step1_title">Répondez aux questions</h3>
+                    <p data-i18n="howItWorks.step1_desc">18 questions simples sur votre habitation et vos projets d'installation</p>
+                    <span class="step-time" data-i18n="howItWorks.step1_time">2 minutes</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 data-i18n="howItWorks.step2_title">Recevez votre estimation</h3>
+                    <p data-i18n="howItWorks.step2_desc">Calculateur automatique des subventions et économies personnalisées</p>
+                    <span class="step-time" data-i18n="howItWorks.step2_time">Instantané</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 data-i18n="howItWorks.step3_title">Obtenez un audit gratuit</h3>
+                    <p data-i18n="howItWorks.step3_desc">Évaluation énergétique à domicile OFFERTE (valeur €300)</p>
+                    <span class="step-time" data-i18n="howItWorks.step3_time">Gratuit</span>
+                </div>
+            </div>
+            <a href="index.html" class="btn-primary" data-i18n="howItWorks.cta">Commencer maintenant</a>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="cta-container">
+            <h2 data-i18n="finalCta.title">⏰ Offre Limitée - 7 Jours</h2>
+            <p data-i18n="finalCta.subtitle">Réservez votre évaluation gratuite et profitez de tous les avantages</p>
+            <ul class="benefits-list">
+                <li data-i18n="finalCta.benefit1">Audit énergétique à domicile OFFERT (valeur €300)</li>
+                <li data-i18n="finalCta.benefit2">Devis détaillé sans engagement</li>
+                <li data-i18n="finalCta.benefit3">Accompagnement complet pour vos demandes de subventions</li>
+                <li data-i18n="finalCta.benefit4">Liste des installateurs agréés au préfinancement</li>
+                <li data-i18n="finalCta.benefit5">Support en Français, English, Lëtzebuergesch, Português</li>
+            </ul>
+            <a href="index.html" class="btn-primary" data-i18n="finalCta.cta">Calculer mes subventions</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <img src="logo.png" alt="Mes Aides Energie Luxembourg" class="footer-logo">
+                    <h3 data-i18n="footer.about_title">mesaideenergie.info</h3>
+                    <p data-i18n="footer.about_text">Votre partenaire en énergies renouvelables au Luxembourg</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="footer.links_title">Liens Utiles</h3>
+                    <ul>
+                        <li><a href="home.html" data-i18n="nav.home">Accueil</a></li>
+                        <li><a href="index.html" data-i18n="nav.calculator">Calculateur</a></li>
+                        <li><a href="privacy.html" data-i18n="nav.privacy">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2026 mesaideenergie.info - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Translations JavaScript -->
+    <script src="translations.js"></script>
+    <script>
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Apply translations
+            if (typeof applyTranslations === 'function') {
+                applyTranslations();
+            }
+
+            // Update language buttons
+            if (typeof updateLanguageButtons === 'function') {
+                updateLanguageButtons();
+            }
+
+            // Setup language switcher
+            document.querySelectorAll('.lang-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    if (typeof setLanguage === 'function') {
+                        setLanguage(lang);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

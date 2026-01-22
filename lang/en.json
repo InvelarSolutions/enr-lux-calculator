@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "home": "Home",
+    "calculator": "Calculator",
+    "privacy": "Privacy"
+  },
+  "hero": {
+    "title": "Calculate Your Energy Savings",
+    "subtitle": "Discover how much you could save with Luxembourg's Klimabonus 2026 subsidies",
+    "cta": "Calculate My Savings →"
+  },
+  "trust": {
+    "stat1_number": "€45,000",
+    "stat1_label": "Maximum subsidies available",
+    "stat2_number": "€12,250",
+    "stat2_label": "Pre-financing - No upfront costs",
+    "stat3_number": "60%",
+    "stat3_label": "Possible energy savings",
+    "icon1": "Solar Panels",
+    "icon2": "Heat Pumps",
+    "icon3": "Insulation"
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "step1_title": "Answer the questions",
+    "step1_desc": "18 simple questions about your home and installation projects",
+    "step1_time": "2 minutes",
+    "step2_title": "Receive your estimate",
+    "step2_desc": "Automatic calculation of personalized subsidies and savings",
+    "step2_time": "Instant",
+    "step3_title": "Get a free audit",
+    "step3_desc": "FREE home energy assessment (€300 value)",
+    "step3_time": "Free",
+    "cta": "Start Now"
+  },
+  "finalCta": {
+    "title": "⏰ Limited Offer - 7 Days",
+    "subtitle": "Book your free assessment and enjoy all the benefits",
+    "benefit1": "FREE home energy audit (€300 value)",
+    "benefit2": "Detailed quote with no obligation",
+    "benefit3": "Full support for your subsidy applications",
+    "benefit4": "List of approved pre-financing installers",
+    "benefit5": "Support in Français, English, Lëtzebuergesch, Português",
+    "cta": "Calculate My Subsidies"
+  },
+  "footer": {
+    "about_title": "mesaideenergie.info",
+    "about_text": "Your renewable energy partner in Luxembourg",
+    "links_title": "Useful Links",
+    "services_title": "Services",
+    "service1": "Photovoltaic panels",
+    "service2": "Heat pumps",
+    "service3": "Thermal insulation",
+    "contact_title": "Contact",
+    "contact_location": "Luxembourg",
+    "copyright": "© 2026 mesaideenergie.info - All rights reserved"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "name": "ENR LUX Calculator - Email Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "calculator-submission",
+        "responseMode": "onReceived",
+        "responseCode": 200,
+        "options": {}
+      },
+      "id": "webhook-node",
+      "name": "Webhook - Calculator Form",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "webhookId": "calculator-submission"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Format currency for email\nfunction formatCurrency(amount) {\n  return new Intl.NumberFormat('fr-LU', {\n    style: 'currency',\n    currency: 'EUR',\n    minimumFractionDigits: 0,\n    maximumFractionDigits: 0\n  }).format(amount);\n}\n\n// Get data from webhook\nconst data = $input.item.json.body;\n\n// Prepare email translations\nconst translations = {\n  fr: {\n    subject: `✅ Vos économies d'énergie: ${formatCurrency(data.results.totalSubsidy)} de subventions disponibles`,\n    greeting: 'Bonjour',\n    thankYou: \"Merci d'avoir utilisé notre calculateur ! Voici vos résultats personnalisés :\",\n    totalSubsidies: 'Total des Subventions',\n    totalSubsidiesDesc: 'Subventions totales disponibles pour votre projet',\n    annualSavings: 'Économies Annuelles',\n    annualSavingsDesc: 'Économies estimées sur vos factures d\\'énergie',\n    prefinancing: 'Préfinancement Disponible',\n    prefinancingDesc: 'Pas besoin d\\'avancer les fonds ! Cette somme sera déduite directement de votre facture.',\n    limitedOffer: 'Offre Limitée - 7 Jours',\n    benefit1: 'Audit énergétique à domicile OFFERT (€300 valeur)',\n    benefit2: 'Devis détaillé sans engagement',\n    benefit3: 'Accompagnement complet pour vos subventions',\n    benefit4: 'Liste des installateurs agréés',\n    ctaButton: 'Réserver Mon Audit Gratuit',\n    closing: 'Nos experts sont à votre disposition pour répondre à toutes vos questions.',\n    signature: 'L\\'équipe mesaideenergie.info'\n  },\n  en: {\n    subject: `✅ Your energy savings: ${formatCurrency(data.results.totalSubsidy)} in subsidies available`,\n    greeting: 'Hello',\n    thankYou: 'Thank you for using our calculator! Here are your personalized results:',\n    totalSubsidies: 'Total Subsidies',\n    totalSubsidiesDesc: 'Total subsidies available for your project',\n    annualSavings: 'Annual Savings',\n    annualSavingsDesc: 'Estimated savings on your energy bills',\n    prefinancing: 'Pre-financing Available',\n    prefinancingDesc: 'No need to advance funds! This amount will be deducted directly from your invoice.',\n    limitedOffer: 'Limited Offer - 7 Days',\n    benefit1: 'FREE home energy audit (€300 value)',\n    benefit2: 'Detailed quote with no obligation',\n    benefit3: 'Full support for your subsidy applications',\n    benefit4: 'List of approved installers',\n    ctaButton: 'Book My Free Audit',\n    closing: 'Our experts are available to answer all your questions.',\n    signature: 'The mesaideenergie.info team'\n  },\n  lb: {\n    subject: `✅ Är Energiespuerungen: ${formatCurrency(data.results.totalSubsidy)} Subventioune verfügbar`,\n    greeting: 'Moien',\n    thankYou: 'Merci datt Dir eise Rechner benotzt hutt! Hei sinn Är personaliséiert Resultater:',\n    totalSubsidies: 'Total Subventioune',\n    totalSubsidiesDesc: 'Total Subventioune verfügbar fir Äert Projet',\n    annualSavings: 'Jährlech Spuerungen',\n    annualSavingsDesc: 'Geschätzt Spuerungen op Är Energierechnung',\n    prefinancing: 'Virfinanzéierung Verfügbar',\n    prefinancingDesc: 'Keng Viirkäschte! Dëse Betrag gëtt direkt vun Ärer Rechnung ofgezunn.',\n    limitedOffer: 'Limitéiert Offer - 7 Deeg',\n    benefit1: 'GRATIS Energieaudit doheem (€300 Wäert)',\n    benefit2: 'Detailléiert Offert ouni Verpflichtung',\n    benefit3: 'Komplett Ënnerstëtzung fir Är Subventioune',\n    benefit4: 'Lëscht vun zertifizéierte Installateure',\n    ctaButton: 'Mäin Gratis Audit Reservéieren',\n    closing: 'Eis Experten stinn Iech zur Verfügung fir all Är Froen ze beäntweren.',\n    signature: 'D\\'mesaideenergie.info Team'\n  },\n  pt: {\n    subject: `✅ Suas economias de energia: ${formatCurrency(data.results.totalSubsidy)} em subsídios disponíveis`,\n    greeting: 'Olá',\n    thankYou: 'Obrigado por usar nossa calculadora! Aqui estão seus resultados personalizados:',\n    totalSubsidies: 'Total de Subsídios',\n    totalSubsidiesDesc: 'Total de subsídios disponíveis para seu projeto',\n    annualSavings: 'Economias Anuais',\n    annualSavingsDesc: 'Economias estimadas em suas contas de energia',\n    prefinancing: 'Pré-financiamento Disponível',\n    prefinancingDesc: 'Não é necessário adiantar fundos! Este valor será deduzido diretamente da sua fatura.',\n    limitedOffer: 'Oferta Limitada - 7 Dias',\n    benefit1: 'Auditoria energética domiciliar GRATUITA (valor €300)',\n    benefit2: 'Orçamento detalhado sem compromisso',\n    benefit3: 'Suporte completo para seus pedidos de subsídio',\n    benefit4: 'Lista de instaladores aprovados',\n    ctaButton: 'Reservar Minha Auditoria Gratuita',\n    closing: 'Nossos especialistas estão à disposição para responder todas as suas perguntas.',\n    signature: 'A equipe mesaideenergie.info'\n  }\n};\n\n// Get language (default to French)\nconst lang = data.language || 'fr';\nconst t = translations[lang] || translations.fr;\n\n// Prepare formatted data\nreturn {\n  json: {\n    // Contact info\n    firstName: data.firstName || '',\n    lastName: data.lastName || '',\n    fullName: `${data.firstName} ${data.lastName}`,\n    email: data.email || '',\n    phone: data.phone || '',\n    language: lang,\n    \n    // Translations\n    t: t,\n    \n    // Results formatted\n    totalSubsidy: formatCurrency(data.results.totalSubsidy),\n    totalSubsidyNumber: data.results.totalSubsidy,\n    annualSavings: formatCurrency(data.results.annualSavings),\n    annualSavingsNumber: data.results.annualSavings,\n    prefinancing: formatCurrency(data.results.prefinancing),\n    prefinancingNumber: data.results.prefinancing,\n    savingsPercentage: data.results.savingsPercentage,\n    \n    // Products\n    hasSolar: data.products.solar,\n    hasHeatPump: data.products.heatPump,\n    hasInsulation: data.products.exteriorInsulation || data.products.interiorInsulation,\n    \n    // Metadata\n    postalCode: data.postalCode,\n    submittedDate: new Date(data.submittedAt).toLocaleDateString(lang === 'en' ? 'en-US' : 'fr-FR'),\n    submittedTime: new Date(data.submittedAt).toLocaleTimeString(lang === 'en' ? 'en-US' : 'fr-FR'),\n    \n    // Raw data for reference\n    rawData: data\n  }\n};"
+      },
+      "id": "function-node",
+      "name": "Format Data for Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "toRecipients": "={{ $json.email }}",
+        "subject": "={{ $json.t.subject }}",
+        "bodyContent": "=<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <style>\n        body {\n            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;\n            line-height: 1.6;\n            color: #333;\n            margin: 0;\n            padding: 0;\n            background-color: #f8fafc;\n        }\n        .container {\n            max-width: 600px;\n            margin: 0 auto;\n            background-color: #ffffff;\n        }\n        .header {\n            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\n            color: white;\n            padding: 40px 30px;\n            text-align: center;\n            border-radius: 0;\n        }\n        .header h1 {\n            margin: 0 0 10px 0;\n            font-size: 28px;\n            font-weight: 700;\n        }\n        .header p {\n            margin: 0;\n            opacity: 0.95;\n            font-size: 16px;\n        }\n        .content {\n            padding: 40px 30px;\n        }\n        .greeting {\n            font-size: 18px;\n            margin-bottom: 20px;\n        }\n        .result-box {\n            background: #f8fafc;\n            padding: 25px;\n            margin: 25px 0;\n            border-radius: 12px;\n            border-left: 4px solid #2563eb;\n        }\n        .result-box h2 {\n            font-size: 20px;\n            color: #0f172a;\n            margin: 0 0 15px 0;\n        }\n        .highlight {\n            font-size: 36px;\n            color: #2563eb;\n            font-weight: bold;\n            margin: 10px 0;\n        }\n        .result-box p {\n            margin: 10px 0 0 0;\n            color: #64748b;\n        }\n        .benefits-list {\n            list-style: none;\n            padding: 0;\n            margin: 20px 0;\n        }\n        .benefits-list li {\n            padding: 10px 0;\n            padding-left: 30px;\n            position: relative;\n        }\n        .benefits-list li::before {\n            content: '✓';\n            position: absolute;\n            left: 0;\n            color: #10b981;\n            font-weight: bold;\n            font-size: 18px;\n        }\n        .cta-button {\n            display: inline-block;\n            background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);\n            color: white;\n            padding: 16px 40px;\n            text-decoration: none;\n            border-radius: 50px;\n            margin: 20px 0;\n            font-weight: 600;\n            font-size: 16px;\n            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);\n        }\n        .footer {\n            background: #0f172a;\n            color: white;\n            text-align: center;\n            padding: 30px;\n        }\n        .footer p {\n            margin: 5px 0;\n            opacity: 0.8;\n        }\n    </style>\n</head>\n<body>\n    <div class=\"container\">\n        <div class=\"header\">\n            <h1>{{ $json.t.totalSubsidies }}</h1>\n            <p>mesaideenergie.info</p>\n        </div>\n\n        <div class=\"content\">\n            <p class=\"greeting\">{{ $json.t.greeting }} {{ $json.firstName }},</p>\n\n            <p>{{ $json.t.thankYou }}</p>\n\n            <div class=\"result-box\">\n                <h2>💰 {{ $json.t.totalSubsidies }}</h2>\n                <div class=\"highlight\">{{ $json.totalSubsidy }}</div>\n                <p>{{ $json.t.totalSubsidiesDesc }}</p>\n            </div>\n\n            <div class=\"result-box\">\n                <h2>💵 {{ $json.t.annualSavings }}</h2>\n                <div class=\"highlight\">{{ $json.annualSavings }}/an</div>\n                <p>{{ $json.t.annualSavingsDesc }} ({{ $json.savingsPercentage }}%)</p>\n            </div>\n\n            {{ if $json.prefinancingNumber > 0 }}\n            <div class=\"result-box\">\n                <h2>🎉 {{ $json.t.prefinancing }}</h2>\n                <div class=\"highlight\">{{ $json.prefinancing }}</div>\n                <p><strong>{{ $json.t.prefinancingDesc }}</strong></p>\n            </div>\n            {{ /if }}\n\n            <div class=\"result-box\" style=\"background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border-left-color: #764ba2;\">\n                <h2>⏰ {{ $json.t.limitedOffer }}</h2>\n                <ul class=\"benefits-list\">\n                    <li>{{ $json.t.benefit1 }}</li>\n                    <li>{{ $json.t.benefit2 }}</li>\n                    <li>{{ $json.t.benefit3 }}</li>\n                    <li>{{ $json.t.benefit4 }}</li>\n                </ul>\n                <center>\n                    <a href=\"https://mesaideenergie.info/home.html\" class=\"cta-button\">{{ $json.t.ctaButton }}</a>\n                </center>\n            </div>\n\n            <p>{{ $json.t.closing }}</p>\n\n            <p style=\"margin-top: 30px;\">\n                Cordialement,<br>\n                <strong>{{ $json.t.signature }}</strong>\n            </p>\n        </div>\n\n        <div class=\"footer\">\n            <p><strong>mesaideenergie.info</strong></p>\n            <p>Luxembourg</p>\n            <p>contact@mesaideenergie.info</p>\n        </div>\n    </div>\n</body>\n</html>",
+        "additionalFields": {
+          "bodyContentType": "html"
+        }
+      },
+      "id": "outlook-node",
+      "name": "Send Email via Outlook",
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [650, 300],
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "1",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Calculator Leads"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "list",
+          "cachedResultName": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $json.submittedDate }}",
+            "Time": "={{ $json.submittedTime }}",
+            "Name": "={{ $json.fullName }}",
+            "Email": "={{ $json.email }}",
+            "Phone": "={{ $json.phone }}",
+            "Postal Code": "={{ $json.postalCode }}",
+            "Total Subsidy": "={{ $json.totalSubsidyNumber }}",
+            "Annual Savings": "={{ $json.annualSavingsNumber }}",
+            "Pre-financing": "={{ $json.prefinancingNumber }}",
+            "Savings %": "={{ $json.savingsPercentage }}",
+            "Has Solar": "={{ $json.hasSolar }}",
+            "Has Heat Pump": "={{ $json.hasHeatPump }}",
+            "Has Insulation": "={{ $json.hasInsulation }}",
+            "Language": "={{ $json.language }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "google-sheets-node",
+      "name": "Log to Google Sheets (Optional)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [650, 500],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "2",
+          "name": "Google Sheets account"
+        }
+      },
+      "disabled": true,
+      "notes": "Enable this node to log all leads to Google Sheets. You'll need to:\n1. Create a Google Sheet\n2. Add these column headers: Date, Time, Name, Email, Phone, Postal Code, Total Subsidy, Annual Savings, Pre-financing, Savings %, Has Solar, Has Heat Pump, Has Insulation, Language\n3. Connect your Google Sheets account\n4. Select your sheet\n5. Enable this node"
+    }
+  ],
+  "connections": {
+    "Webhook - Calculator Form": {
+      "main": [
+        [
+          {
+            "node": "Format Data for Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Data for Email": {
+      "main": [
+        [
+          {
+            "node": "Send Email via Outlook",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log to Google Sheets (Optional)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-01-22T00:00:00.000Z",
+  "versionId": "1"
+}

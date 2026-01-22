@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur d'Économies d'Énergie - ENR LUX</title>
+    <style>
+/**
+ * ENR LUX Energy Calculator Styles
+ * Clean, professional, mobile-first design
+ */
+
+/* ============================================================================
+   RESET & BASE STYLES
+   ============================================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Modern Blue Theme */
+    --primary-blue: #2563eb;
+    --primary-dark: #1e40af;
+    --primary-light: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-purple: #8b5cf6;
+
+    /* UI Colors */
+    --bg-light: #f8fafc;
+    --bg-white: #ffffff;
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --text-dark: #0f172a;
+    --text-gray: #64748b;
+    --border-light: #e2e8f0;
+    --shadow: rgba(0, 0, 0, 0.08);
+    --shadow-lg: rgba(0, 0, 0, 0.15);
+
+    /* Status Colors */
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Typography */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-size-base: 16px;
+    --font-size-sm: 0.875rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 2rem;
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.3s ease;
+}
+
+html {
+    font-size: var(--font-size-base);
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--text-dark);
+    background: var(--bg-light);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* ============================================================================
+   LAYOUT
+   ============================================================================ */
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--spacing-md);
+    min-height: 100vh;
+}
+
+#calculatorForm {
+    position: relative;
+    min-height: 600px;
+}
+
+/* ============================================================================
+   HEADER
+   ============================================================================ */
+
+.header {
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-lg);
+    background: var(--bg-gradient);
+    color: white;
+    border-radius: 20px;
+    margin-bottom: var(--spacing-lg);
+    box-shadow: 0 10px 40px var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+}
+
+.header h1 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+}
+
+.subtitle {
+    font-size: var(--font-size-lg);
+    opacity: 0.95;
+    font-weight: 400;
+}
+
+/* ============================================================================
+   PROGRESS BAR
+   ============================================================================ */
+
+.progress-container {
+    background: var(--bg-white);
+    border-radius: 16px;
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: 0 4px 16px var(--shadow);
+}
+
+.progress-bar {
+    height: 10px;
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--accent-cyan) 100%);
+    border-radius: 8px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: var(--spacing-sm);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.progress-text {
+    text-align: center;
+    font-size: var(--font-size-sm);
+    color: var(--text-gray);
+    font-weight: 500;
+}
+
+/* ============================================================================
+   FORM SECTIONS
+   ============================================================================ */
+
+.question-section {
+    display: none;
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: var(--spacing-xl) var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: 0 8px 32px var(--shadow);
+    position: absolute;
+    width: calc(100% - 2rem);
+    max-width: 768px;
+    left: 50%;
+    transform: translateX(-50%) translateX(100%);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.question-section.active {
+    display: block;
+    position: relative;
+    transform: translateX(0);
+    opacity: 1;
+    left: auto;
+    width: 100%;
+    animation: slideInRight 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.question-section.slide-out-left {
+    animation: slideOutLeft 0.4s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.question-section.slide-out-right {
+    animation: slideOutRight 0.4s cubic-bezier(0.4, 0, 1, 1);
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutLeft {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+.question-section h2 {
+    font-size: var(--font-size-xl);
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+}
+
+.hint {
+    color: var(--text-gray);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+/* ============================================================================
+   OPTIONS
+   ============================================================================ */
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.option-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-md);
+    border: 2px solid var(--border-light);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--bg-white);
+}
+
+.option-card:hover {
+    border-color: var(--primary-blue);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.15);
+    transform: translateY(-4px);
+}
+
+.option-card input[type="radio"],
+.option-card input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.option-card input:checked + .option-label {
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+.option-card input:checked ~ * {
+    color: var(--primary-dark);
+}
+
+.option-card:has(input:checked) {
+    border-color: var(--primary-blue);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.2);
+}
+
+.option-label {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    margin-bottom: var(--spacing-xs);
+    padding-left: 2rem;
+    position: relative;
+}
+
+.option-label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--border-light);
+    border-radius: 50%;
+    transition: all var(--transition-fast);
+}
+
+.option-card.checkbox .option-label::before {
+    border-radius: 4px;
+}
+
+.option-card input:checked + .option-label::before {
+    border-color: var(--primary-blue);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-cyan) 100%);
+}
+
+.option-card input:checked + .option-label::after {
+    content: '✓';
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.description {
+    font-size: var(--font-size-sm);
+    color: var(--text-gray);
+    padding-left: 2rem;
+}
+
+.badge {
+    display: inline-block;
+    margin-top: var(--spacing-xs);
+    padding: 0.25rem 0.75rem;
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--primary-blue) 100%);
+    color: white;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-left: 2rem;
+    box-shadow: 0 2px 8px rgba(6, 182, 212, 0.3);
+}
+
+.option-card.recommended {
+    border-color: var(--primary-blue);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.03) 0%, rgba(6, 182, 212, 0.03) 100%);
+}
+
+/* ============================================================================
+   FORM INPUTS
+   ============================================================================ */
+
+.custom-input {
+    margin-bottom: var(--spacing-md);
+}
+
+.custom-input label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-dark);
+}
+
+.custom-input input {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 2px solid var(--border-light);
+    border-radius: 8px;
+    font-size: var(--font-size-base);
+    transition: border-color var(--transition-fast);
+}
+
+.custom-input input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 500;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-dark);
+}
+
+.form-group input {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 2px solid var(--border-light);
+    border-radius: 8px;
+    font-size: var(--font-size-base);
+    transition: border-color var(--transition-fast);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.commune-info {
+    padding: var(--spacing-sm);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+    border-radius: 12px;
+    font-size: var(--font-size-sm);
+    color: var(--primary-dark);
+    margin-top: var(--spacing-sm);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.consent {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--bg-light);
+    border-radius: 8px;
+}
+
+.consent label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    cursor: pointer;
+}
+
+.consent input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* ============================================================================
+   BUTTONS
+   ============================================================================ */
+
+button {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-next,
+.btn-calculate,
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-cyan) 100%);
+    color: white;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-next::before,
+.btn-calculate::before,
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-next:hover::before,
+.btn-calculate:hover::before,
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-next:hover,
+.btn-calculate:hover,
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.4);
+}
+
+.btn-prev,
+.btn-secondary {
+    background: var(--bg-light);
+    color: var(--text-dark);
+    border: 2px solid var(--border-light);
+    margin-right: var(--spacing-sm);
+}
+
+.btn-prev:hover,
+.btn-secondary:hover {
+    background: white;
+    border-color: var(--primary-blue);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+}
+
+.btn-calculate {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-lg);
+    margin-top: var(--spacing-md);
+}
+
+/* ============================================================================
+   RESULTS SECTION
+   ============================================================================ */
+
+.results-section {
+    background: var(--bg-white);
+    border-radius: 12px;
+    padding: var(--spacing-xl);
+    box-shadow: 0 4px 16px var(--shadow);
+    animation: slideIn 0.5s ease;
+}
+
+.results-section h2 {
+    font-size: var(--font-size-2xl);
+    background: var(--bg-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+    font-weight: 700;
+}
+
+.result-card {
+    background: var(--bg-light);
+    border-radius: 16px;
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    border-left: 4px solid var(--primary-blue);
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.result-card h3 {
+    font-size: var(--font-size-xl);
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-md);
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.result-row:last-child {
+    border-bottom: none;
+}
+
+.result-label {
+    color: var(--text-gray);
+}
+
+.result-value {
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.result-highlight {
+    background: var(--bg-gradient);
+    color: white;
+    padding: var(--spacing-xl);
+    border-radius: 20px;
+    text-align: center;
+    margin: var(--spacing-lg) 0;
+    box-shadow: 0 16px 48px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.result-highlight::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+}
+
+.result-highlight h3 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-sm);
+}
+
+.result-highlight p {
+    font-size: var(--font-size-lg);
+    opacity: 0.95;
+}
+
+.results-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+/* ============================================================================
+   INELIGIBLE MESSAGE
+   ============================================================================ */
+
+.ineligible-message {
+    background: var(--bg-white);
+    border-radius: 12px;
+    padding: var(--spacing-xl);
+    text-align: center;
+    box-shadow: 0 4px 16px var(--shadow);
+}
+
+.ineligible-message h2 {
+    color: var(--warning);
+    margin-bottom: var(--spacing-md);
+}
+
+.ineligible-message p {
+    color: var(--text-gray);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-lg);
+}
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+
+.footer {
+    text-align: center;
+    padding: var(--spacing-lg);
+    color: var(--text-gray);
+    font-size: var(--font-size-sm);
+}
+
+/* ============================================================================
+   RESPONSIVE - MOBILE
+   ============================================================================ */
+
+@media (max-width: 640px) {
+    :root {
+        --font-size-base: 14px;
+        --font-size-xl: 1.25rem;
+        --font-size-2xl: 1.5rem;
+    }
+
+    .container {
+        padding: var(--spacing-sm);
+    }
+
+    .header {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .question-section {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .results-actions {
+        flex-direction: column;
+    }
+
+    .results-actions button {
+        width: 100%;
+    }
+}
+
+/* ============================================================================
+   PRINT STYLES
+   ============================================================================ */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .header,
+    .progress-container,
+    #calculatorForm,
+    .results-actions,
+    .footer {
+        display: none;
+    }
+
+    .results-section {
+        box-shadow: none;
+    }
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ============================================================================ */
+
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-lg {
+    margin-top: var(--spacing-lg);
+}
+
+.mb-lg {
+    margin-bottom: var(--spacing-lg);
+}
+    </style>
+</head>
+<body>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Calculateur d'Économies d'Énergie</h1>
+            <p class="subtitle">Découvrez combien vous pourriez économiser avec les énergies renouvelables</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+            <div class="progress-text" id="progressText">Question 1 sur 18</div>
+        </div>
+
+        <!-- Calculator Form -->
+        <form id="calculatorForm">
+
+            <!-- Section 1: Basic Eligibility -->
+            <div class="question-section active" id="q1">
+                <h2>Êtes-vous propriétaire de votre logement?</h2>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="isOwner" value="yes" required>
+                        <span class="option-label">Oui, je suis propriétaire</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="isOwner" value="no">
+                        <span class="option-label">Non, je suis locataire</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-next" onclick="nextQuestion(1)">Suivant</button>
+            </div>
+
+            <div class="question-section" id="q2">
+                <h2>Quel type de propriété possédez-vous?</h2>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="propertyType" value="house" required>
+                        <span class="option-label">Maison unifamiliale</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="propertyType" value="apartment">
+                        <span class="option-label">Appartement</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="propertyType" value="multi">
+                        <span class="option-label">Immeuble multifamilial</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(2)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(2)">Suivant</button>
+            </div>
+
+            <div class="question-section" id="q3">
+                <h2>Quand votre bâtiment a-t-il été construit?</h2>
+                <div class="options">
+                    <label class="option-card recommended">
+                        <input type="radio" name="buildingAge" value="old" required>
+                        <span class="option-label">Il y a plus de 10 ans</span>
+                        <span class="badge">Éligible aux subventions maximales</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="buildingAge" value="new">
+                        <span class="option-label">Moins de 10 ans</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="buildingAge" value="unknown">
+                        <span class="option-label">Je ne sais pas</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(3)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(3)">Suivant</button>
+            </div>
+
+            <!-- Section 2: Product Selection -->
+            <div class="question-section" id="q4">
+                <h2>Quelles installations vous intéressent?</h2>
+                <p class="hint">Vous pouvez sélectionner plusieurs options</p>
+                <div class="options">
+                    <label class="option-card checkbox">
+                        <input type="checkbox" name="products" value="solar" id="hasSolar">
+                        <span class="option-label">Panneaux photovoltaïques</span>
+                        <span class="description">Production d'électricité solaire</span>
+                    </label>
+                    <label class="option-card checkbox">
+                        <input type="checkbox" name="products" value="heatpump" id="hasHeatPump">
+                        <span class="option-label">Pompe à chaleur</span>
+                        <span class="description">Chauffage et eau chaude</span>
+                    </label>
+                    <label class="option-card checkbox">
+                        <input type="checkbox" name="products" value="exteriorInsulation" id="hasExteriorInsulation">
+                        <span class="option-label">Isolation extérieure</span>
+                        <span class="description">Murs extérieurs</span>
+                    </label>
+                    <label class="option-card checkbox">
+                        <input type="checkbox" name="products" value="interiorInsulation" id="hasInteriorInsulation">
+                        <span class="option-label">Isolation intérieure</span>
+                        <span class="description">Murs intérieurs</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(4)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(4)">Suivant</button>
+            </div>
+
+            <!-- Section 3A: Solar Questions (conditional) -->
+            <div class="question-section conditional" id="q5" data-requires="hasSolar">
+                <h2>Avez-vous déjà des panneaux solaires?</h2>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="hasSolarAlready" value="no">
+                        <span class="option-label">Non, ce serait ma première installation</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="hasSolarAlready" value="yes">
+                        <span class="option-label">Oui, j'en ai déjà</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(5)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(5)">Suivant</button>
+            </div>
+
+            <div class="question-section conditional" id="q6" data-requires="hasSolar">
+                <h2>Souhaitez-vous ajouter un système de stockage par batterie?</h2>
+                <p class="hint">Recommandé pour maximiser l'utilisation de votre énergie solaire</p>
+                <div class="options">
+                    <label class="option-card recommended">
+                        <input type="radio" name="hasBattery" value="yes">
+                        <span class="option-label">Oui, avec batterie (9 kWh)</span>
+                        <span class="badge">Subvention: €2,250</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="hasBattery" value="no">
+                        <span class="option-label">Non, pas de batterie</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(6)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(6)">Suivant</button>
+            </div>
+
+            <!-- Section 3B: Heat Pump Questions (conditional) -->
+            <div class="question-section conditional" id="q7" data-requires="hasHeatPump">
+                <h2>Quel est votre système de chauffage actuel?</h2>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="currentHeating" value="gas">
+                        <span class="option-label">Chaudière au gaz</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="currentHeating" value="oil">
+                        <span class="option-label">Chaudière au mazout</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="currentHeating" value="electric">
+                        <span class="option-label">Chauffage électrique</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="currentHeating" value="wood">
+                        <span class="option-label">Bois/Pellets</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="currentHeating" value="other">
+                        <span class="option-label">Autre / Je ne sais pas</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(7)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(7)">Suivant</button>
+            </div>
+
+            <div class="question-section conditional" id="q8" data-requires="hasHeatPump">
+                <h2>Quel âge a votre système de chauffage actuel?</h2>
+                <div class="options">
+                    <label class="option-card recommended">
+                        <input type="radio" name="heatingAge" value="old">
+                        <span class="option-label">Plus de 10 ans</span>
+                        <span class="badge">+50% Bonus de remplacement!</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="heatingAge" value="new">
+                        <span class="option-label">Moins de 10 ans</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="heatingAge" value="unknown">
+                        <span class="option-label">Je ne sais pas</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(8)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(8)">Suivant</button>
+            </div>
+
+            <div class="question-section conditional" id="q9" data-requires="hasHeatPump">
+                <h2>Avez-vous une ancienne cuve à mazout?</h2>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="hasOilTank" value="yes">
+                        <span class="option-label">Oui</span>
+                        <span class="badge">Bonus supplémentaire: €2,000</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="hasOilTank" value="no">
+                        <span class="option-label">Non</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(9)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(9)">Suivant</button>
+            </div>
+
+
+            <!-- Section 3C: Insulation Questions (conditional) -->
+            <div class="question-section conditional" id="q10" data-requires="hasExteriorInsulation">
+                <h2>État actuel de votre isolation extérieure?</h2>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="exteriorInsulationStatus" value="poor">
+                        <span class="option-label">Aucune ou très mauvaise</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="exteriorInsulationStatus" value="average">
+                        <span class="option-label">Ancienne / Moyenne</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="exteriorInsulationStatus" value="good">
+                        <span class="option-label">Bonne (moins de 5 ans)</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(10)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(10)">Suivant</button>
+            </div>
+
+            <div class="question-section conditional" id="q11" data-requires="hasInteriorInsulation">
+                <h2>État actuel de votre isolation intérieure?</h2>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="interiorInsulationStatus" value="poor">
+                        <span class="option-label">Aucune ou très mauvaise</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="interiorInsulationStatus" value="average">
+                        <span class="option-label">Ancienne / Moyenne</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="interiorInsulationStatus" value="good">
+                        <span class="option-label">Bonne (moins de 5 ans)</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(11)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(11)">Suivant</button>
+            </div>
+
+            <div class="question-section conditional" id="q12" data-requires="hasExteriorInsulation,hasInteriorInsulation">
+                <h2>Quel type de matériau d'isolation préférez-vous?</h2>
+                <div class="options">
+                    <label class="option-card recommended">
+                        <input type="radio" name="insulationMaterial" value="ecological">
+                        <span class="option-label">Écologique (100% renouvelable)</span>
+                        <span class="description">Subvention la plus élevée: €70-85/m²</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="insulationMaterial" value="mineral">
+                        <span class="option-label">Minéral (laine de roche/verre)</span>
+                        <span class="description">Subvention moyenne: €45-60/m²</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="insulationMaterial" value="advice">
+                        <span class="option-label">J'ai besoin de conseil</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(12)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(12)">Suivant</button>
+            </div>
+
+            <div class="question-section conditional" id="q13" data-requires="hasExteriorInsulation,hasInteriorInsulation">
+                <h2>Quelle est approximativement la taille de votre maison?</h2>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="houseSize" value="small">
+                        <span class="option-label">Petite</span>
+                        <span class="description">Moins de 100m² habitables</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="houseSize" value="medium">
+                        <span class="option-label">Moyenne</span>
+                        <span class="description">100-150m²</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="houseSize" value="large">
+                        <span class="option-label">Grande</span>
+                        <span class="description">150-250m²</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="houseSize" value="very_large">
+                        <span class="option-label">Très grande</span>
+                        <span class="description">Plus de 250m²</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(13)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(13)">Suivant</button>
+            </div>
+
+            <!-- Section 4: Energy Costs -->
+            <div class="question-section" id="q14">
+                <h2>Combien dépensez-vous actuellement en énergie par an?</h2>
+                <p class="hint">Incluez l'électricité + chauffage + eau chaude</p>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="energyCost" value="2000">
+                        <span class="option-label">€1,500 - €2,500 / an</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="energyCost" value="3250">
+                        <span class="option-label">€2,500 - €4,000 / an</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="energyCost" value="5000">
+                        <span class="option-label">€4,000 - €6,000 / an</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="energyCost" value="7000">
+                        <span class="option-label">Plus de €6,000 / an</span>
+                    </label>
+                </div>
+                <div class="custom-input">
+                    <label for="customEnergyCost">Ou entrez le montant exact:</label>
+                    <input type="number" id="customEnergyCost" name="customEnergyCost" placeholder="€ par an">
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(14)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(14)">Suivant</button>
+            </div>
+
+            <!-- Section 5: Location -->
+            <div class="question-section" id="q15">
+                <h2>Quel est votre code postal?</h2>
+                <p class="hint">Pour calculer les subventions communales</p>
+                <div class="custom-input">
+                    <input type="text" id="postalCode" name="postalCode" placeholder="L-1234" pattern="L-\d{4}" required>
+                </div>
+                <div class="commune-info" id="communeInfo"></div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(15)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(15)">Suivant</button>
+            </div>
+
+            <!-- Section 6: Income Eligibility -->
+            <div class="question-section" id="q16">
+                <h2>Votre revenu familial est-il inférieur à la moyenne?</h2>
+                <p class="hint">Vous pourriez être éligible au Topup Social - jusqu'à 2x les subventions!</p>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="isLowIncome" value="yes">
+                        <span class="option-label">Oui</span>
+                        <span class="badge">Pourrait doubler vos subventions!</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="isLowIncome" value="no">
+                        <span class="option-label">Non</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="isLowIncome" value="prefer_not">
+                        <span class="option-label">Préfère ne pas répondre</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(16)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(16)">Suivant</button>
+            </div>
+
+            <!-- Section 7: Contact Information -->
+            <div class="question-section" id="q17">
+                <h2>Vos coordonnées</h2>
+                <p class="hint">Pour recevoir votre rapport personnalisé</p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="firstName">Prénom *</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Nom *</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Téléphone *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(17)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(17)">Suivant</button>
+            </div>
+
+            <div class="question-section" id="q18">
+                <h2>Comment souhaitez-vous être contacté?</h2>
+                <div class="options">
+                    <label class="option-card checkbox">
+                        <input type="checkbox" name="contactMethod" value="email">
+                        <span class="option-label">Email</span>
+                    </label>
+                    <label class="option-card checkbox">
+                        <input type="checkbox" name="contactMethod" value="phone">
+                        <span class="option-label">Appel téléphonique</span>
+                    </label>
+                    <label class="option-card checkbox">
+                        <input type="checkbox" name="contactMethod" value="whatsapp">
+                        <span class="option-label">WhatsApp</span>
+                    </label>
+                </div>
+                <div class="consent">
+                    <label>
+                        <input type="checkbox" id="consent" name="consent" required>
+                        J'accepte de recevoir mon rapport personnalisé d'économies d'énergie
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(18)">Retour</button>
+                <button type="submit" class="btn-calculate">Calculer mes économies</button>
+            </div>
+
+        </form>
+
+        <!-- Results Section (hidden initially) -->
+        <div id="resultsSection" class="results-section" style="display: none;">
+            <h2>Vos Résultats Personnalisés</h2>
+            <div id="resultsContent"></div>
+            <div class="results-actions">
+                <button type="button" class="btn-primary" onclick="copyResults()">Copier les résultats</button>
+                <button type="button" class="btn-secondary" onclick="printResults()">Imprimer</button>
+                <button type="button" class="btn-secondary" onclick="resetCalculator()">Nouveau calcul</button>
+            </div>
+        </div>
+
+        <!-- Ineligible Message (hidden initially) -->
+        <div id="ineligibleMessage" class="ineligible-message" style="display: none;">
+            <h2>Malheureusement...</h2>
+            <p>Les subventions Klimabonus sont uniquement disponibles pour les propriétaires.</p>
+            <p>Contactez-nous pour discuter d'autres options qui pourraient vous intéresser.</p>
+            <button type="button" class="btn-primary" onclick="resetCalculator()">Recommencer</button>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 ENR LUX - Votre partenaire en énergies renouvelables</p>
+    </footer>
+
+    
+    
+</body>
+
+    <script>
+// Communes data embedded
+const communesDataEmbedded = 
+{
+  "L-1": {
+    "name": "Luxembourg City",
+    "bonus_rate": 0.50,
+    "bonus_cap": null
+  },
+  "L-2": {
+    "name": "Luxembourg City",
+    "bonus_rate": 0.50,
+    "bonus_cap": null
+  },
+  "L-4": {
+    "name": "Differdange",
+    "bonus_rate": 0.50,
+    "bonus_cap": 5000
+  },
+  "L-40": {
+    "name": "Esch-sur-Alzette",
+    "bonus_rate": 0.10,
+    "bonus_cap": null
+  },
+  "L-41": {
+    "name": "Esch-sur-Alzette",
+    "bonus_rate": 0.10,
+    "bonus_cap": null
+  },
+  "L-42": {
+    "name": "Esch-sur-Alzette",
+    "bonus_rate": 0.10,
+    "bonus_cap": null
+  },
+  "L-43": {
+    "name": "Esch-sur-Alzette",
+    "bonus_rate": 0.10,
+    "bonus_cap": null
+  },
+  "L-44": {
+    "name": "Esch-sur-Alzette",
+    "bonus_rate": 0.10,
+    "bonus_cap": null
+  },
+  "L-80": {
+    "name": "Bertrange",
+    "bonus_rate": 0.25,
+    "bonus_cap": 1800
+  },
+  "L-82": {
+    "name": "Lintgen",
+    "bonus_rate": 0.50,
+    "bonus_cap": 1500
+  },
+  "L-87": {
+    "name": "Rambrouch",
+    "bonus_rate": 0.50,
+    "bonus_cap": null
+  },
+  "L-88": {
+    "name": "Pétange",
+    "bonus_rate": 0,
+    "bonus_cap": 500,
+    "note": "Flat €500 for photovoltaic"
+  },
+  "L-75": {
+    "name": "Mertzig",
+    "bonus_rate": 0.30,
+    "bonus_cap": null
+  }
+}
+;
+
+/**
+ * ENR LUX Subsidy Calculation Engine
+ * Based on Luxembourg Klimabonus 2026 program
+ */
+
+// ============================================================================
+// CONSTANTS - Official 2026 Rates
+// ============================================================================
+
+// Photovoltaic
+const PV_SUBSIDY_RATE = 1250; // €/kWp
+const PV_SUBSIDY_PERCENTAGE = 0.50; // 50% of costs
+const PV_MAX_SIZE = 30; // kWp
+const BATTERY_MAX_SUBSIDY = 2250; // € for 9 kWh
+const PV_PREFINANCING_MAX = 10000; // €
+const BATTERY_PREFINANCING_MAX = 2250; // €
+
+// Heat Pumps
+const HEAT_PUMP_BASE = {
+  airWater: {
+    newBuilding: 3000,
+    existingBuilding: 6500 // Average of 5000-8000
+  },
+  geothermal: {
+    newBuilding: 8000,
+    existingBuilding: 10000 // Average of 8000-12000
+  }
+};
+const HEAT_PUMP_REPLACEMENT_BONUS = 0.50; // +50% when replacing 10+ year old system
+const OIL_TANK_REMOVAL_BONUS = 2000; // €
+
+// Insulation (€/m²)
+const INSULATION_RATES = {
+  exterior: {
+    ecological: { standard1: 85, standard2: 75, standard3: 70 },
+    mineral: { standard1: 60, standard2: 50, standard3: 45 },
+    fossil: { standard1: 40, standard2: 30, standard3: 25 }
+  },
+  interior: {
+    ecological: { standard1: 64, standard2: 56, standard3: 52 }, // -25%
+    mineral: { standard1: 45, standard2: 38, standard3: 34 }, // -25%
+    fossil: { standard1: 30, standard2: 23, standard3: 19 } // -25%
+  }
+};
+
+// Savings Estimates (percentage reductions)
+const SAVINGS_RATES = {
+  solar: { min: 0.40, max: 0.60, avg: 0.50 }, // 40-60% electricity reduction
+  heatPump: { min: 0.50, max: 0.70, avg: 0.60 }, // 50-70% heating reduction
+  insulation: { min: 0.20, max: 0.30, avg: 0.25 } // 20-30% heating reduction
+};
+
+// ============================================================================
+// MUNICIPAL SUBSIDIES DATA
+// ============================================================================
+
+let communesData = {};
+
+// Load communes data
+async function loadCommunesData() {
+  try {
+    const response = await Promise.resolve({json: () => Promise.resolve(communesDataEmbedded)})
+    communesData = await response.json();
+  } catch (error) {
+    console.error('Error loading communes data:', error);
+  }
+}
+
+// Initialize on load
+loadCommunesData();
+
+/**
+ * Get municipal bonus information from postal code
+ */
+function getMunicipalBonus(postalCode) {
+  const prefix = postalCode.substring(0, 3); // L-1, L-2, L-4, etc.
+  return communesData[prefix] || null;
+}
+
+// ============================================================================
+// PHOTOVOLTAIC CALCULATIONS
+// ============================================================================
+
+/**
+ * Calculate photovoltaic subsidies
+ * @param {number} systemSize - kWp (kilowatt-peak)
+ * @param {boolean} hasBattery - Include battery storage
+ * @param {string} postalCode - For municipal bonus
+ * @returns {object} Subsidy breakdown
+ */
+function calculatePVSubsidies(systemSize, hasBattery, postalCode) {
+  // State subsidy (50% up to €1,250/kWp)
+  const stateSubsidy = Math.min(systemSize * PV_SUBSIDY_RATE, systemSize * PV_SUBSIDY_RATE);
+
+  // Battery subsidy
+  const batterySubsidy = hasBattery ? BATTERY_MAX_SUBSIDY : 0;
+
+  // Pre-financing available
+  const prefinancing = Math.min(PV_PREFINANCING_MAX, stateSubsidy) + (hasBattery ? BATTERY_PREFINANCING_MAX : 0);
+
+  // Municipal bonus
+  const municipal = getMunicipalBonus(postalCode);
+  let municipalBonus = 0;
+  let municipalName = null;
+
+  if (municipal) {
+    const totalBase = stateSubsidy + batterySubsidy;
+    municipalBonus = totalBase * municipal.bonus_rate;
+    if (municipal.bonus_cap) {
+      municipalBonus = Math.min(municipalBonus, municipal.bonus_cap);
+    }
+    municipalName = municipal.name;
+  }
+
+  return {
+    stateSubsidy,
+    batterySubsidy,
+    municipalBonus,
+    municipalName,
+    prefinancing,
+    totalSubsidy: stateSubsidy + batterySubsidy + municipalBonus
+  };
+}
+
+// ============================================================================
+// HEAT PUMP CALCULATIONS
+// ============================================================================
+
+/**
+ * Calculate heat pump subsidies
+ * @param {string} pumpType - 'airWater' or 'geothermal'
+ * @param {boolean} isExistingBuilding - Building >10 years old
+ * @param {boolean} isReplacement - Replacing 10+ year old system
+ * @param {boolean} hasOilTank - Removing old oil tank
+ * @param {string} postalCode - For municipal bonus
+ * @returns {object} Subsidy breakdown
+ */
+function calculateHeatPumpSubsidies(pumpType, isExistingBuilding, isReplacement, hasOilTank, postalCode) {
+  // Base subsidy
+  const buildingStatus = isExistingBuilding ? 'existingBuilding' : 'newBuilding';
+  let stateSubsidy = HEAT_PUMP_BASE[pumpType][buildingStatus];
+
+  // Replacement bonus (+50% if replacing 10+ year old fossil system)
+  const replacementBonus = isReplacement ? stateSubsidy * HEAT_PUMP_REPLACEMENT_BONUS : 0;
+
+  // Oil tank removal bonus
+  const oilTankBonus = hasOilTank ? OIL_TANK_REMOVAL_BONUS : 0;
+
+  // Total state subsidy
+  const totalStateSubsidy = stateSubsidy + replacementBonus + oilTankBonus;
+
+  // Municipal bonus
+  const municipal = getMunicipalBonus(postalCode);
+  let municipalBonus = 0;
+  let municipalName = null;
+
+  if (municipal) {
+    municipalBonus = totalStateSubsidy * municipal.bonus_rate;
+    if (municipal.bonus_cap) {
+      municipalBonus = Math.min(municipalBonus, municipal.bonus_cap);
+    }
+    municipalName = municipal.name;
+  }
+
+  return {
+    baseSubsidy: stateSubsidy,
+    replacementBonus,
+    oilTankBonus,
+    stateSubsidy: totalStateSubsidy,
+    municipalBonus,
+    municipalName,
+    totalSubsidy: totalStateSubsidy + municipalBonus
+  };
+}
+
+// ============================================================================
+// INSULATION CALCULATIONS
+// ============================================================================
+
+/**
+ * Calculate insulation subsidies
+ * @param {string} location - 'exterior' or 'interior'
+ * @param {string} material - 'ecological', 'mineral', or 'fossil'
+ * @param {number} area - Square meters
+ * @param {string} standard - 'standard1', 'standard2', or 'standard3'
+ * @param {string} postalCode - For municipal bonus
+ * @returns {object} Subsidy breakdown
+ */
+function calculateInsulationSubsidies(location, material, area, standard, postalCode) {
+  // Get rate per m²
+  const ratePerM2 = INSULATION_RATES[location][material][standard];
+
+  // State subsidy
+  const stateSubsidy = area * ratePerM2;
+
+  // Municipal bonus
+  const municipal = getMunicipalBonus(postalCode);
+  let municipalBonus = 0;
+  let municipalName = null;
+
+  if (municipal) {
+    municipalBonus = stateSubsidy * municipal.bonus_rate;
+    if (municipal.bonus_cap) {
+      municipalBonus = Math.min(municipalBonus, municipal.bonus_cap);
+    }
+    municipalName = municipal.name;
+  }
+
+  return {
+    area,
+    ratePerM2,
+    stateSubsidy,
+    municipalBonus,
+    municipalName,
+    totalSubsidy: stateSubsidy + municipalBonus
+  };
+}
+
+// ============================================================================
+// SAVINGS CALCULATIONS
+// ============================================================================
+
+/**
+ * Calculate annual energy savings
+ * @param {number} currentEnergyCost - Current annual energy cost (€)
+ * @param {boolean} hasSolar - Installing solar panels
+ * @param {boolean} hasHeatPump - Installing heat pump
+ * @param {boolean} hasInsulation - Installing insulation
+ * @returns {object} Savings breakdown
+ */
+function calculateSavings(currentEnergyCost, hasSolar, hasHeatPump, hasInsulation) {
+  // Assume 60% of energy cost is heating, 40% is electricity
+  const heatingCost = currentEnergyCost * 0.60;
+  const electricityCost = currentEnergyCost * 0.40;
+
+  // Solar savings (reduces electricity)
+  const solarSavings = hasSolar ? electricityCost * SAVINGS_RATES.solar.avg : 0;
+
+  // Heat pump savings (reduces heating)
+  const heatPumpSavings = hasHeatPump ? heatingCost * SAVINGS_RATES.heatPump.avg : 0;
+
+  // Insulation savings (reduces heating demand)
+  const insulationSavings = hasInsulation ? heatingCost * SAVINGS_RATES.insulation.avg : 0;
+
+  // Total annual savings
+  const totalSavings = solarSavings + heatPumpSavings + insulationSavings;
+
+  // New annual cost
+  const newEnergyCost = currentEnergyCost - totalSavings;
+
+  return {
+    currentCost: currentEnergyCost,
+    solarSavings: Math.round(solarSavings),
+    heatPumpSavings: Math.round(heatPumpSavings),
+    insulationSavings: Math.round(insulationSavings),
+    totalSavings: Math.round(totalSavings),
+    newCost: Math.round(newEnergyCost),
+    savingsPercentage: Math.round((totalSavings / currentEnergyCost) * 100)
+  };
+}
+
+// ============================================================================
+// TOPUP SOCIAL
+// ============================================================================
+
+/**
+ * Calculate Topup Social bonus
+ * @param {number} totalStateSubsidy - Total state subsidies
+ * @param {boolean} isEligible - Low income household
+ * @returns {number} Additional subsidy amount
+ */
+function calculateTopupSocial(totalStateSubsidy, isEligible) {
+  // Topup Social can double the state subsidy (100% bonus)
+  return isEligible ? totalStateSubsidy : 0;
+}
+
+// ============================================================================
+// MAIN CALCULATION FUNCTION
+// ============================================================================
+
+/**
+ * Calculate all subsidies and savings
+ * @param {object} formData - All form inputs
+ * @returns {object} Complete results
+ */
+function calculateAllSubsidies(formData) {
+  const results = {
+    pv: null,
+    heatPump: null,
+    exteriorInsulation: null,
+    interiorInsulation: null,
+    savings: null,
+    topupSocial: 0,
+    totalStateSubsidy: 0,
+    totalMunicipalBonus: 0,
+    totalSubsidy: 0,
+    prefinancing: 0
+  };
+
+  // Photovoltaic
+  if (formData.hasSolar) {
+    results.pv = calculatePVSubsidies(
+      formData.solarSize,
+      formData.hasBattery,
+      formData.postalCode
+    );
+    results.prefinancing += results.pv.prefinancing;
+  }
+
+  // Heat Pump
+  if (formData.hasHeatPump) {
+    results.heatPump = calculateHeatPumpSubsidies(
+      formData.heatPumpType,
+      formData.buildingAge > 10,
+      formData.heatingSystemAge > 10,
+      formData.hasOilTank,
+      formData.postalCode
+    );
+  }
+
+  // Exterior Insulation
+  if (formData.hasExteriorInsulation) {
+    results.exteriorInsulation = calculateInsulationSubsidies(
+      'exterior',
+      formData.insulationMaterial,
+      formData.exteriorArea,
+      'standard2', // Use standard2 as default
+      formData.postalCode
+    );
+  }
+
+  // Interior Insulation
+  if (formData.hasInteriorInsulation) {
+    results.interiorInsulation = calculateInsulationSubsidies(
+      'interior',
+      formData.insulationMaterial,
+      formData.interiorArea,
+      'standard2',
+      formData.postalCode
+    );
+  }
+
+  // Calculate totals
+  const subsidies = [results.pv, results.heatPump, results.exteriorInsulation, results.interiorInsulation];
+  subsidies.forEach(subsidy => {
+    if (subsidy) {
+      results.totalStateSubsidy += subsidy.stateSubsidy || subsidy.stateSubsidy;
+      results.totalMunicipalBonus += subsidy.municipalBonus || 0;
+    }
+  });
+
+  // Topup Social
+  if (formData.isLowIncome) {
+    results.topupSocial = calculateTopupSocial(results.totalStateSubsidy, true);
+  }
+
+  // Total subsidies
+  results.totalSubsidy = results.totalStateSubsidy + results.totalMunicipalBonus + results.topupSocial;
+
+  // Savings calculation
+  results.savings = calculateSavings(
+    formData.currentEnergyCost,
+    formData.hasSolar,
+    formData.hasHeatPump,
+    formData.hasExteriorInsulation || formData.hasInteriorInsulation
+  );
+
+  return results;
+}
+
+// ============================================================================
+// UTILITY FUNCTIONS
+// ============================================================================
+
+/**
+ * Format currency for display
+ */
+function formatCurrency(amount) {
+  return new Intl.NumberFormat('fr-LU', {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
+  }).format(amount);
+}
+
+/**
+ * Estimate system size from house size
+ */
+function estimateSystemSize(houseSize) {
+  const sizeMap = {
+    'small': 5,       // Small house: 5 kWp
+    'medium': 8,      // Medium house: 8 kWp
+    'large': 10,      // Large house: 10 kWp
+    'very_large': 12  // Very large house: 12 kWp
+  };
+  return sizeMap[houseSize] || 8;
+}
+
+/**
+ * Estimate insulation area from house size
+ */
+function estimateInsulationArea(houseSize) {
+  const areaMap = {
+    'small': { exterior: 100, interior: 60 },
+    'medium': { exterior: 150, interior: 80 },
+    'large': { exterior: 200, interior: 100 },
+    'very_large': { exterior: 300, interior: 150 }
+  };
+  return areaMap[houseSize] || areaMap['medium'];
+}
+
+/**
+ * ENR LUX Calculator - Form Logic & Flow Control
+ */
+
+// ============================================================================
+// STATE MANAGEMENT
+// ============================================================================
+
+let currentQuestion = 1;
+let totalQuestions = 18;
+let formData = {};
+let selectedProducts = [];
+
+// ============================================================================
+// INITIALIZATION
+// ============================================================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize form
+    updateProgress();
+
+    // Add postal code input listener
+    const postalCodeInput = document.getElementById('postalCode');
+    if (postalCodeInput) {
+        postalCodeInput.addEventListener('input', checkMunicipalBonus);
+    }
+
+    // Form submission
+    document.getElementById('calculatorForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        calculateResults();
+    });
+
+    // Track product selections
+    document.querySelectorAll('input[name="products"]').forEach(input => {
+        input.addEventListener('change', updateSelectedProducts);
+    });
+});
+
+// ============================================================================
+// NAVIGATION
+// ============================================================================
+
+/**
+ * Move to next question
+ */
+function nextQuestion(current) {
+    // Validate current question
+    if (!validateQuestion(current)) {
+        alert('Veuillez répondre à la question avant de continuer.');
+        return;
+    }
+
+    // Check for ineligibility (not owner)
+    if (current === 1) {
+        const isOwner = document.querySelector('input[name="isOwner"]:checked').value;
+        if (isOwner === 'no') {
+            showIneligibleMessage();
+            return;
+        }
+    }
+
+    // Save current answer
+    saveAnswer(current);
+
+    // Add slide-out animation to current question
+    const currentSection = document.getElementById(`q${current}`);
+    currentSection.classList.add('slide-out-left');
+
+    // Wait for animation to complete before showing next
+    setTimeout(() => {
+        currentSection.classList.remove('active', 'slide-out-left');
+    }, 400);
+
+    // Find next visible question
+    let next = current + 1;
+    while (next <= totalQuestions) {
+        const nextSection = document.getElementById(`q${next}`);
+
+        // Check if question is conditional
+        if (nextSection.classList.contains('conditional')) {
+            const requires = nextSection.getAttribute('data-requires');
+            if (!shouldShowQuestion(requires)) {
+                next++;
+                continue;
+            }
+        }
+
+        break;
+    }
+
+    // Show next question
+    if (next <= totalQuestions) {
+        setTimeout(() => {
+            document.getElementById(`q${next}`).classList.add('active');
+            currentQuestion = next;
+            updateProgress();
+            window.scrollTo(0, 0);
+        }, 200);
+    }
+}
+
+/**
+ * Move to previous question
+ */
+function prevQuestion(current) {
+    // Add slide-out animation to current question
+    const currentSection = document.getElementById(`q${current}`);
+    currentSection.classList.add('slide-out-right');
+
+    // Wait for animation to complete before showing previous
+    setTimeout(() => {
+        currentSection.classList.remove('active', 'slide-out-right');
+    }, 400);
+
+    // Find previous visible question
+    let prev = current - 1;
+    while (prev >= 1) {
+        const prevSection = document.getElementById(`q${prev}`);
+
+        // Check if question is conditional
+        if (prevSection.classList.contains('conditional')) {
+            const requires = prevSection.getAttribute('data-requires');
+            if (!shouldShowQuestion(requires)) {
+                prev--;
+                continue;
+            }
+        }
+
+        break;
+    }
+
+    if (prev >= 1) {
+        setTimeout(() => {
+            document.getElementById(`q${prev}`).classList.add('active');
+            currentQuestion = prev;
+            updateProgress();
+            window.scrollTo(0, 0);
+        }, 200);
+    }
+}
+
+/**
+ * Check if conditional question should be shown
+ */
+function shouldShowQuestion(requiresString) {
+    if (!requiresString) return true;
+
+    const requirements = requiresString.split(',');
+    return requirements.some(req => {
+        const checkbox = document.getElementById(req.trim());
+        return checkbox && checkbox.checked;
+    });
+}
+
+// ============================================================================
+// VALIDATION
+// ============================================================================
+
+/**
+ * Validate current question
+ */
+function validateQuestion(questionNum) {
+    const section = document.getElementById(`q${questionNum}`);
+
+    // Check radio buttons
+    const radios = section.querySelectorAll('input[type="radio"]');
+    if (radios.length > 0) {
+        const radioName = radios[0].name;
+        const checked = section.querySelector(`input[name="${radioName}"]:checked`);
+        if (!checked) return false;
+    }
+
+    // Check checkboxes (for product selection)
+    if (questionNum === 4) {
+        const anyChecked = section.querySelector('input[type="checkbox"]:checked');
+        if (!anyChecked) return false;
+    }
+
+    // Check required text inputs
+    const requiredInputs = section.querySelectorAll('input[required]:not([type="radio"]):not([type="checkbox"])');
+    for (let input of requiredInputs) {
+        if (!input.value.trim()) return false;
+    }
+
+    return true;
+}
+
+// ============================================================================
+// DATA MANAGEMENT
+// ============================================================================
+
+/**
+ * Save answer to form data
+ */
+function saveAnswer(questionNum) {
+    const section = document.getElementById(`q${questionNum}`);
+
+    // Save radio button values
+    const radios = section.querySelectorAll('input[type="radio"]:checked');
+    radios.forEach(radio => {
+        formData[radio.name] = radio.value;
+    });
+
+    // Save checkbox values
+    const checkboxes = section.querySelectorAll('input[type="checkbox"]:checked');
+    checkboxes.forEach(checkbox => {
+        if (!formData[checkbox.name]) {
+            formData[checkbox.name] = [];
+        }
+        if (Array.isArray(formData[checkbox.name])) {
+            formData[checkbox.name].push(checkbox.value);
+        } else {
+            formData[checkbox.name] = checkbox.value;
+        }
+    });
+
+    // Save text inputs
+    const textInputs = section.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="number"]');
+    textInputs.forEach(input => {
+        if (input.value.trim()) {
+            formData[input.name] = input.value;
+        }
+    });
+}
+
+/**
+ * Update selected products list
+ */
+function updateSelectedProducts() {
+    selectedProducts = [];
+    document.querySelectorAll('input[name="products"]:checked').forEach(input => {
+        selectedProducts.push(input.value);
+    });
+}
+
+// ============================================================================
+// PROGRESS TRACKING
+// ============================================================================
+
+/**
+ * Update progress bar
+ */
+function updateProgress() {
+    const progress = (currentQuestion / totalQuestions) * 100;
+    document.getElementById('progressBar').style.width = `${progress}%`;
+    document.getElementById('progressText').textContent = `Question ${currentQuestion} sur ${totalQuestions}`;
+}
+
+// ============================================================================
+// MUNICIPAL BONUS CHECK
+// ============================================================================
+
+/**
+ * Check and display municipal bonus info
+ */
+function checkMunicipalBonus() {
+    const postalCode = document.getElementById('postalCode').value;
+    const communeInfo = document.getElementById('communeInfo');
+
+    if (postalCode.length >= 3) {
+        const municipal = getMunicipalBonus(postalCode);
+        if (municipal) {
+            const bonusText = municipal.bonus_cap
+                ? `+${municipal.bonus_rate * 100}% (max €${municipal.bonus_cap.toLocaleString()})`
+                : `+${municipal.bonus_rate * 100}%`;
+
+            communeInfo.innerHTML = `
+                ✓ <strong>${municipal.name}</strong>: Subvention communale ${bonusText} de la subvention d'État
+            `;
+            communeInfo.style.display = 'block';
+        } else {
+            communeInfo.innerHTML = 'Aucune subvention communale additionnelle trouvée pour ce code postal.';
+            communeInfo.style.display = 'block';
+        }
+    } else {
+        communeInfo.style.display = 'none';
+    }
+}
+
+// ============================================================================
+// RESULTS CALCULATION
+// ============================================================================
+
+/**
+ * Calculate and display results
+ */
+function calculateResults() {
+    // Collect all form data
+    saveAnswer(18);
+
+    // Prepare calculation data
+    const calculationData = prepareCalculationData();
+
+    // Calculate subsidies
+    const results = calculateAllSubsidies(calculationData);
+
+    // Display results
+    displayResults(results, calculationData);
+
+    // Hide form, show results
+    document.getElementById('calculatorForm').style.display = 'none';
+    document.querySelector('.progress-container').style.display = 'none';
+    document.getElementById('resultsSection').style.display = 'block';
+
+    window.scrollTo(0, 0);
+}
+
+/**
+ * Prepare data for calculation
+ */
+function prepareCalculationData() {
+    const data = {
+        // Products
+        hasSolar: selectedProducts.includes('solar'),
+        hasHeatPump: selectedProducts.includes('heatpump'),
+        hasExteriorInsulation: selectedProducts.includes('exteriorInsulation'),
+        hasInteriorInsulation: selectedProducts.includes('interiorInsulation'),
+
+        // Solar details (derived from house size)
+        solarSize: formData.houseSize ? estimateSystemSize(formData.houseSize) : 8,
+        hasBattery: formData.hasBattery === 'yes',
+
+        // Heat pump details
+        heatPumpType: formData.heatPumpType === 'advice' ? 'airWater' : formData.heatPumpType || 'airWater',
+        heatingSystemAge: formData.heatingAge === 'old' ? 15 : 5,
+        hasOilTank: formData.hasOilTank === 'yes',
+
+        // Insulation details
+        insulationMaterial: formData.insulationMaterial === 'advice' ? 'ecological' : formData.insulationMaterial || 'ecological',
+
+        // Building details
+        buildingAge: formData.buildingAge === 'old' ? 15 : 5,
+
+        // Location
+        postalCode: formData.postalCode || formData.customPostalCode || 'L-0000',
+
+        // Energy costs
+        currentEnergyCost: parseInt(formData.customEnergyCost || formData.energyCost || 3000),
+
+        // Income
+        isLowIncome: formData.isLowIncome === 'yes'
+    };
+
+    // Estimate insulation areas
+    if (data.hasExteriorInsulation || data.hasInteriorInsulation) {
+        const areas = estimateInsulationArea(formData.houseSize || 'medium');
+        data.exteriorArea = areas.exterior;
+        data.interiorArea = areas.interior;
+    }
+
+    return data;
+}
+
+/**
+ * Display calculation results
+ */
+function displayResults(results, inputData) {
+    const resultsContent = document.getElementById('resultsContent');
+
+    let html = '<div class="results-container">';
+
+    // Summary highlight
+    html += `
+        <div class="result-highlight">
+            <h3>Total des Subventions: ${formatCurrency(results.totalSubsidy)}</h3>
+            <p>Économies Annuelles: ${formatCurrency(results.savings.totalSavings)}/an</p>
+        </div>
+    `;
+
+    // Pre-financing info
+    if (results.prefinancing > 0) {
+        html += `
+            <div class="result-card" style="border-left-color: #ff9800;">
+                <h3>🎉 Préfinancement Disponible</h3>
+                <div class="result-row">
+                    <span class="result-label">Montant préfinancé:</span>
+                    <span class="result-value">${formatCurrency(results.prefinancing)}</span>
+                </div>
+                <p style="margin-top: 1rem; color: #666;">
+                    <strong>Pas besoin d'avancer les fonds!</strong><br>
+                    Cette somme sera déduite directement de votre facture d'installation.
+                </p>
+            </div>
+        `;
+    }
+
+    // Photovoltaic results
+    if (results.pv) {
+        html += `
+            <div class="result-card">
+                <h3>Panneaux Photovoltaïques (${inputData.solarSize} kWp)</h3>
+                <div class="result-row">
+                    <span class="result-label">Subvention d'État:</span>
+                    <span class="result-value">${formatCurrency(results.pv.stateSubsidy)}</span>
+                </div>
+        `;
+
+        if (results.pv.batterySubsidy > 0) {
+            html += `
+                <div class="result-row">
+                    <span class="result-label">Subvention batterie (9 kWh):</span>
+                    <span class="result-value">${formatCurrency(results.pv.batterySubsidy)}</span>
+                </div>
+            `;
+        }
+
+        if (results.pv.municipalBonus > 0) {
+            html += `
+                <div class="result-row">
+                    <span class="result-label">Subvention ${results.pv.municipalName}:</span>
+                    <span class="result-value">${formatCurrency(results.pv.municipalBonus)}</span>
+                </div>
+            `;
+        }
+
+        html += `
+                <div class="result-row" style="border-top: 2px solid #2d8f3c; margin-top: 0.5rem; padding-top: 0.5rem;">
+                    <span class="result-label"><strong>Total Panneaux Solaires:</strong></span>
+                    <span class="result-value" style="font-size: 1.25rem;">${formatCurrency(results.pv.totalSubsidy)}</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Économies annuelles:</span>
+                    <span class="result-value">${formatCurrency(results.savings.solarSavings)}/an</span>
+                </div>
+            </div>
+        `;
+    }
+
+    // Heat pump results
+    if (results.heatPump) {
+        html += `
+            <div class="result-card">
+                <h3>Pompe à Chaleur</h3>
+                <div class="result-row">
+                    <span class="result-label">Subvention de base:</span>
+                    <span class="result-value">${formatCurrency(results.heatPump.baseSubsidy)}</span>
+                </div>
+        `;
+
+        if (results.heatPump.replacementBonus > 0) {
+            html += `
+                <div class="result-row">
+                    <span class="result-label">Bonus remplacement (+50%):</span>
+                    <span class="result-value">${formatCurrency(results.heatPump.replacementBonus)}</span>
+                </div>
+            `;
+        }
+
+        if (results.heatPump.oilTankBonus > 0) {
+            html += `
+                <div class="result-row">
+                    <span class="result-label">Bonus cuve mazout:</span>
+                    <span class="result-value">${formatCurrency(results.heatPump.oilTankBonus)}</span>
+                </div>
+            `;
+        }
+
+        if (results.heatPump.municipalBonus > 0) {
+            html += `
+                <div class="result-row">
+                    <span class="result-label">Subvention ${results.heatPump.municipalName}:</span>
+                    <span class="result-value">${formatCurrency(results.heatPump.municipalBonus)}</span>
+                </div>
+            `;
+        }
+
+        html += `
+                <div class="result-row" style="border-top: 2px solid #2d8f3c; margin-top: 0.5rem; padding-top: 0.5rem;">
+                    <span class="result-label"><strong>Total Pompe à Chaleur:</strong></span>
+                    <span class="result-value" style="font-size: 1.25rem;">${formatCurrency(results.heatPump.totalSubsidy)}</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Économies annuelles:</span>
+                    <span class="result-value">${formatCurrency(results.savings.heatPumpSavings)}/an</span>
+                </div>
+            </div>
+        `;
+    }
+
+    // Insulation results
+    if (results.exteriorInsulation || results.interiorInsulation) {
+        html += '<div class="result-card"><h3>Isolation</h3>';
+
+        if (results.exteriorInsulation) {
+            html += `
+                <div class="result-row">
+                    <span class="result-label">Isolation extérieure (${results.exteriorInsulation.area}m²):</span>
+                    <span class="result-value">${formatCurrency(results.exteriorInsulation.stateSubsidy)}</span>
+                </div>
+            `;
+            if (results.exteriorInsulation.municipalBonus > 0) {
+                html += `
+                    <div class="result-row">
+                        <span class="result-label">Bonus communal extérieur:</span>
+                        <span class="result-value">${formatCurrency(results.exteriorInsulation.municipalBonus)}</span>
+                    </div>
+                `;
+            }
+        }
+
+        if (results.interiorInsulation) {
+            html += `
+                <div class="result-row">
+                    <span class="result-label">Isolation intérieure (${results.interiorInsulation.area}m²):</span>
+                    <span class="result-value">${formatCurrency(results.interiorInsulation.stateSubsidy)}</span>
+                </div>
+            `;
+            if (results.interiorInsulation.municipalBonus > 0) {
+                html += `
+                    <div class="result-row">
+                        <span class="result-label">Bonus communal intérieur:</span>
+                        <span class="result-value">${formatCurrency(results.interiorInsulation.municipalBonus)}</span>
+                    </div>
+                `;
+            }
+        }
+
+        const totalInsulation = (results.exteriorInsulation?.totalSubsidy || 0) + (results.interiorInsulation?.totalSubsidy || 0);
+        html += `
+                <div class="result-row" style="border-top: 2px solid #2d8f3c; margin-top: 0.5rem; padding-top: 0.5rem;">
+                    <span class="result-label"><strong>Total Isolation:</strong></span>
+                    <span class="result-value" style="font-size: 1.25rem;">${formatCurrency(totalInsulation)}</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Économies annuelles:</span>
+                    <span class="result-value">${formatCurrency(results.savings.insulationSavings)}/an</span>
+                </div>
+            </div>
+        `;
+    }
+
+    // Topup Social
+    if (results.topupSocial > 0) {
+        html += `
+            <div class="result-card" style="border-left-color: #2196f3;">
+                <h3>Topup Social</h3>
+                <div class="result-row">
+                    <span class="result-label">Aide supplémentaire possible:</span>
+                    <span class="result-value">${formatCurrency(results.topupSocial)}</span>
+                </div>
+                <p style="margin-top: 1rem; color: #666; font-size: 0.875rem;">
+                    Sous réserve d'éligibilité. Demande séparée à effectuer auprès du Ministère du Logement.
+                </p>
+            </div>
+        `;
+    }
+
+    // Savings summary
+    html += `
+        <div class="result-card">
+            <h3>Résumé des Économies</h3>
+            <div class="result-row">
+                <span class="result-label">Coût énergétique actuel:</span>
+                <span class="result-value">${formatCurrency(results.savings.currentCost)}/an</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">Nouveau coût estimé:</span>
+                <span class="result-value">${formatCurrency(results.savings.newCost)}/an</span>
+            </div>
+            <div class="result-row" style="border-top: 2px solid #2d8f3c; margin-top: 0.5rem; padding-top: 0.5rem;">
+                <span class="result-label"><strong>Économies totales:</strong></span>
+                <span class="result-value" style="font-size: 1.25rem; color: #4caf50;">
+                    ${formatCurrency(results.savings.totalSavings)}/an (${results.savings.savingsPercentage}%)
+                </span>
+            </div>
+        </div>
+    `;
+
+    // Call to action
+    html += `
+        <div class="result-card" style="background: linear-gradient(135deg, #2d8f3c 0%, #4caf50 100%); color: white; border-left: none;">
+            <h3>⏰ Offre Limitée - 7 Jours</h3>
+            <p style="margin: 1rem 0;">Réservez votre évaluation gratuite et recevez:</p>
+            <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                <li>Audit énergétique à domicile OFFERT (valeur €300)</li>
+                <li>Devis détaillé sans engagement</li>
+                <li>Accompagnement complet pour vos demandes de subventions</li>
+                <li>Liste des installateurs agréés au préfinancement</li>
+            </ul>
+        </div>
+    `;
+
+    html += '</div>';
+
+    resultsContent.innerHTML = html;
+}
+
+// ============================================================================
+// UTILITY FUNCTIONS
+// ============================================================================
+
+/**
+ * Show ineligible message
+ */
+function showIneligibleMessage() {
+    document.getElementById('calculatorForm').style.display = 'none';
+    document.querySelector('.progress-container').style.display = 'none';
+    document.getElementById('ineligibleMessage').style.display = 'block';
+}
+
+/**
+ * Copy results to clipboard
+ */
+function copyResults() {
+    const resultsText = document.getElementById('resultsContent').innerText;
+    navigator.clipboard.writeText(resultsText).then(() => {
+        alert('Résultats copiés dans le presse-papier!');
+    });
+}
+
+/**
+ * Print results
+ */
+function printResults() {
+    window.print();
+}
+
+/**
+ * Reset calculator
+ */
+function resetCalculator() {
+    location.reload();
+}
+    </script>
+</body>
+</html>

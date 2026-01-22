@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "calculator": "Calculateur",
+    "privacy": "Confidentialité"
+  },
+  "hero": {
+    "title": "Calculez vos économies d'énergie",
+    "subtitle": "Découvrez combien vous pourriez économiser avec les subventions Klimabonus 2026 au Luxembourg",
+    "cta": "Calculer mes économies →"
+  },
+  "trust": {
+    "stat1_number": "€45,000",
+    "stat1_label": "Subventions maximales disponibles",
+    "stat2_number": "€12,250",
+    "stat2_label": "Préfinancement - Pas d'avance de frais",
+    "stat3_number": "60%",
+    "stat3_label": "Économies d'énergie possibles",
+    "icon1": "Panneaux Solaires",
+    "icon2": "Pompes à Chaleur",
+    "icon3": "Isolation"
+  },
+  "howItWorks": {
+    "title": "Comment ça marche ?",
+    "step1_title": "Répondez aux questions",
+    "step1_desc": "18 questions simples sur votre habitation et vos projets d'installation",
+    "step1_time": "2 minutes",
+    "step2_title": "Recevez votre estimation",
+    "step2_desc": "Calculateur automatique des subventions et économies personnalisées",
+    "step2_time": "Instantané",
+    "step3_title": "Obtenez un audit gratuit",
+    "step3_desc": "Évaluation énergétique à domicile OFFERTE (valeur €300)",
+    "step3_time": "Gratuit",
+    "cta": "Commencer maintenant"
+  },
+  "finalCta": {
+    "title": "⏰ Offre Limitée - 7 Jours",
+    "subtitle": "Réservez votre évaluation gratuite et profitez de tous les avantages",
+    "benefit1": "Audit énergétique à domicile OFFERT (valeur €300)",
+    "benefit2": "Devis détaillé sans engagement",
+    "benefit3": "Accompagnement complet pour vos demandes de subventions",
+    "benefit4": "Liste des installateurs agréés au préfinancement",
+    "benefit5": "Support en Français, English, Lëtzebuergesch, Português",
+    "cta": "Calculer mes subventions"
+  },
+  "footer": {
+    "about_title": "mesaideenergie.info",
+    "about_text": "Votre partenaire en énergies renouvelables au Luxembourg",
+    "links_title": "Liens Utiles",
+    "services_title": "Services",
+    "service1": "Panneaux photovoltaïques",
+    "service2": "Pompes à chaleur",
+    "service3": "Isolation thermique",
+    "contact_title": "Contact",
+    "contact_location": "Luxembourg",
+    "copyright": "© 2026 mesaideenergie.info - Tous droits réservés"
+  }
+}

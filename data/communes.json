@@ -1,0 +1,68 @@
+{
+  "L-1": {
+    "name": "Luxembourg City",
+    "bonus_rate": 0.50,
+    "bonus_cap": null
+  },
+  "L-2": {
+    "name": "Luxembourg City",
+    "bonus_rate": 0.50,
+    "bonus_cap": null
+  },
+  "L-4": {
+    "name": "Differdange",
+    "bonus_rate": 0.50,
+    "bonus_cap": 5000
+  },
+  "L-40": {
+    "name": "Esch-sur-Alzette",
+    "bonus_rate": 0.10,
+    "bonus_cap": null
+  },
+  "L-41": {
+    "name": "Esch-sur-Alzette",
+    "bonus_rate": 0.10,
+    "bonus_cap": null
+  },
+  "L-42": {
+    "name": "Esch-sur-Alzette",
+    "bonus_rate": 0.10,
+    "bonus_cap": null
+  },
+  "L-43": {
+    "name": "Esch-sur-Alzette",
+    "bonus_rate": 0.10,
+    "bonus_cap": null
+  },
+  "L-44": {
+    "name": "Esch-sur-Alzette",
+    "bonus_rate": 0.10,
+    "bonus_cap": null
+  },
+  "L-80": {
+    "name": "Bertrange",
+    "bonus_rate": 0.25,
+    "bonus_cap": 1800
+  },
+  "L-82": {
+    "name": "Lintgen",
+    "bonus_rate": 0.50,
+    "bonus_cap": 1500
+  },
+  "L-87": {
+    "name": "Rambrouch",
+    "bonus_rate": 0.50,
+    "bonus_cap": null
+  },
+  "L-88": {
+    "name": "Pétange",
+    "bonus_rate": 0,
+    "bonus_cap": 500,
+    "note": "Flat €500 for photovoltaic"
+  },
+  "L-75": {
+    "name": "Mertzig",
+    "bonus_rate": 0.30,
+    "bonus_cap": null
+  }
+}

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur d'Économies d'Énergie - ENR LUX</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '26087407590843893');
+    fbq('track', 'PageView');
+    fbq('track', 'InitiateCheckout'); // Track calculator started
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=26087407590843893&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <img src="logo.png" alt="Mes Aides Energie Luxembourg" class="logo">
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 data-i18n="header_title">Calculateur d'Économies d'Énergie</h1>
+            <p class="subtitle" data-i18n="header_subtitle">Découvrez combien vous pourriez économiser avec les énergies renouvelables</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+            <div class="progress-text" id="progressText">Question 1 sur 12</div>
+        </div>
+
+        <!-- Calculator Form -->
+        <form id="calculatorForm">
+
+            <!-- Section 1: Basic Eligibility -->
+            <div class="question-section active" id="q1">
+                <h2 data-i18n="q1_title">Êtes-vous propriétaire de votre logement?</h2>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="isOwner" value="yes" required>
+                        <span class="option-label" data-i18n="q1_option1">Oui, je suis propriétaire</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="isOwner" value="no">
+                        <span class="option-label" data-i18n="q1_option2">Non, je suis locataire</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-next" onclick="nextQuestion(1)">Suivant</button>
+            </div>
+
+            <div class="question-section" id="q2">
+                <h2 data-i18n="q2_title">Quel type de propriété possédez-vous?</h2>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="propertyType" value="house" required>
+                        <span class="option-label" data-i18n="q2_option1">Maison unifamiliale</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="propertyType" value="apartment">
+                        <span class="option-label" data-i18n="q2_option2">Appartement</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="propertyType" value="multi">
+                        <span class="option-label" data-i18n="q2_option3">Immeuble multifamilial</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(2)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(2)">Suivant</button>
+            </div>
+
+            <div class="question-section" id="q3">
+                <h2 data-i18n="q3_title">Quand votre bâtiment a-t-il été construit?</h2>
+                <div class="options">
+                    <label class="option-card recommended">
+                        <input type="radio" name="buildingAge" value="old" required>
+                        <span class="option-label" data-i18n="q3_option1">Il y a plus de 10 ans</span>
+                        <span class="badge" data-i18n="q3_badge">Éligible aux subventions maximales</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="buildingAge" value="new">
+                        <span class="option-label" data-i18n="q3_option2">Moins de 10 ans</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="buildingAge" value="unknown">
+                        <span class="option-label" data-i18n="q3_option3">Je ne sais pas</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(3)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(3)">Suivant</button>
+            </div>
+
+            <!-- Section 2: Product Selection -->
+            <div class="question-section" id="q4">
+                <h2 data-i18n="q4_title">Quelles installations vous intéressent?</h2>
+                <p class="hint" data-i18n="q4_hint">Vous pouvez sélectionner plusieurs options</p>
+                <div class="options">
+                    <label class="option-card checkbox">
+                        <input type="checkbox" name="products" value="solar" id="hasSolar">
+                        <span class="option-label" data-i18n="q4_option1">Panneaux photovoltaïques</span>
+                        <span class="description" data-i18n="q4_option1_desc">Production d'électricité solaire</span>
+                    </label>
+                    <label class="option-card checkbox">
+                        <input type="checkbox" name="products" value="heatpump" id="hasHeatPump">
+                        <span class="option-label" data-i18n="q4_option2">Pompe à chaleur</span>
+                        <span class="description" data-i18n="q4_option2_desc">Chauffage et eau chaude</span>
+                    </label>
+                    <label class="option-card checkbox">
+                        <input type="checkbox" name="products" value="exteriorInsulation" id="hasExteriorInsulation">
+                        <span class="option-label" data-i18n="q4_option3">Isolation extérieure</span>
+                        <span class="description" data-i18n="q4_option3_desc">Murs extérieurs</span>
+                    </label>
+                    <label class="option-card checkbox">
+                        <input type="checkbox" name="products" value="interiorInsulation" id="hasInteriorInsulation">
+                        <span class="option-label" data-i18n="q4_option4">Isolation intérieure</span>
+                        <span class="description" data-i18n="q4_option4_desc">Murs intérieurs</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(4)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(4)">Suivant</button>
+            </div>
+
+            <!-- Section 3A: Solar Questions (conditional) -->
+            <div class="question-section conditional" id="q5" data-requires="hasSolar">
+                <h2 data-i18n="q5_title">Souhaitez-vous ajouter un système de stockage par batterie?</h2>
+                <p class="hint" data-i18n="q5_hint">Recommandé pour maximiser l'utilisation de votre énergie solaire</p>
+                <div class="options">
+                    <label class="option-card recommended">
+                        <input type="radio" name="hasBattery" value="yes">
+                        <span class="option-label" data-i18n="q5_option1">Oui, avec batterie (9 kWh)</span>
+                        <span class="badge" data-i18n="q5_badge">Subvention: €2,250</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="hasBattery" value="no">
+                        <span class="option-label" data-i18n="q5_option2">Non, pas de batterie</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(5)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(5)">Suivant</button>
+            </div>
+
+            <!-- Section 3B: Heat Pump Questions (conditional) -->
+            <div class="question-section conditional" id="q6" data-requires="hasHeatPump">
+                <h2 data-i18n="q6_title">Quel est votre système de chauffage actuel?</h2>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="currentHeating" value="gas">
+                        <span class="option-label" data-i18n="q6_option1">Chaudière au gaz</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="currentHeating" value="oil">
+                        <span class="option-label" data-i18n="q6_option2">Chaudière au mazout</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="currentHeating" value="electric">
+                        <span class="option-label" data-i18n="q6_option3">Chauffage électrique</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="currentHeating" value="wood">
+                        <span class="option-label" data-i18n="q6_option4">Bois/Pellets</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="currentHeating" value="other">
+                        <span class="option-label" data-i18n="q6_option5">Autre / Je ne sais pas</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(6)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(6)">Suivant</button>
+            </div>
+
+            <div class="question-section conditional" id="q7" data-requires="hasHeatPump">
+                <h2 data-i18n="q7_title">Quel âge a votre système de chauffage actuel?</h2>
+                <div class="options">
+                    <label class="option-card recommended">
+                        <input type="radio" name="heatingAge" value="old">
+                        <span class="option-label" data-i18n="q7_option1">Plus de 10 ans</span>
+                        <span class="badge" data-i18n="q7_badge">+50% Bonus de remplacement!</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="heatingAge" value="new">
+                        <span class="option-label" data-i18n="q7_option2">Moins de 10 ans</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="heatingAge" value="unknown">
+                        <span class="option-label" data-i18n="q7_option3">Je ne sais pas</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(7)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(7)">Suivant</button>
+            </div>
+
+            <div class="question-section conditional" id="q8" data-requires="hasHeatPump">
+                <h2 data-i18n="q8_title">Avez-vous une ancienne cuve à mazout?</h2>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="hasOilTank" value="yes">
+                        <span class="option-label" data-i18n="q8_option1">Oui</span>
+                        <span class="badge" data-i18n="q8_badge">Bonus supplémentaire: €2,000</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="hasOilTank" value="no">
+                        <span class="option-label" data-i18n="q8_option2">Non</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(8)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(8)">Suivant</button>
+            </div>
+
+
+            <!-- Section 3C: Insulation Questions (conditional) -->
+            <div class="question-section conditional" id="q9" data-requires="hasExteriorInsulation,hasInteriorInsulation">
+                <h2 data-i18n="q9_title">Quel type de matériau d'isolation préférez-vous?</h2>
+                <div class="options">
+                    <label class="option-card recommended">
+                        <input type="radio" name="insulationMaterial" value="ecological">
+                        <span class="option-label" data-i18n="q9_option1">Écologique (100% renouvelable)</span>
+                        <span class="description" data-i18n="q9_option1_desc">Subvention la plus élevée: €70-85/m²</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="insulationMaterial" value="mineral">
+                        <span class="option-label" data-i18n="q9_option2">Minéral (laine de roche/verre)</span>
+                        <span class="description" data-i18n="q9_option2_desc">Subvention moyenne: €45-60/m²</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="insulationMaterial" value="advice">
+                        <span class="option-label" data-i18n="q9_option3">J'ai besoin de conseil</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(9)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(9)">Suivant</button>
+            </div>
+
+            <div class="question-section conditional" id="q10" data-requires="hasExteriorInsulation,hasInteriorInsulation">
+                <h2 data-i18n="q10_title">Quelle est approximativement la taille de votre maison?</h2>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="houseSize" value="small">
+                        <span class="option-label" data-i18n="q10_option1">Petite</span>
+                        <span class="description" data-i18n="q10_option1_desc">Moins de 100m² habitables</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="houseSize" value="medium">
+                        <span class="option-label" data-i18n="q10_option2">Moyenne</span>
+                        <span class="description" data-i18n="q10_option2_desc">100-150m²</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="houseSize" value="large">
+                        <span class="option-label" data-i18n="q10_option3">Grande</span>
+                        <span class="description" data-i18n="q10_option3_desc">150-250m²</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="houseSize" value="very_large">
+                        <span class="option-label" data-i18n="q10_option4">Très grande</span>
+                        <span class="description" data-i18n="q10_option4_desc">Plus de 250m²</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(10)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(10)">Suivant</button>
+            </div>
+
+            <!-- Section 4: Energy Costs -->
+            <div class="question-section" id="q11">
+                <h2 data-i18n="q11_title">Combien dépensez-vous actuellement en énergie par an?</h2>
+                <p class="hint" data-i18n="q11_hint">Incluez l'électricité + chauffage + eau chaude</p>
+                <div class="options">
+                    <label class="option-card">
+                        <input type="radio" name="energyCost" value="2000">
+                        <span class="option-label" data-i18n="q11_option1">€1,500 - €2,500 / an</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="energyCost" value="3250">
+                        <span class="option-label" data-i18n="q11_option2">€2,500 - €4,000 / an</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="energyCost" value="5000">
+                        <span class="option-label" data-i18n="q11_option3">€4,000 - €6,000 / an</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="energyCost" value="7000">
+                        <span class="option-label" data-i18n="q11_option4">Plus de €6,000 / an</span>
+                    </label>
+                </div>
+                <div class="custom-input">
+                    <label for="customEnergyCost" data-i18n="q11_custom_label">Ou entrez le montant exact:</label>
+                    <input type="number" id="customEnergyCost" name="customEnergyCost" placeholder="€ par an">
+                </div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(11)">Retour</button>
+                <button type="button" class="btn-next" onclick="nextQuestion(11)">Suivant</button>
+            </div>
+
+            <!-- Section 5: Location -->
+            <div class="question-section" id="q12">
+                <h2 data-i18n="q12_title">Dans quelle ville habitez-vous?</h2>
+                <p class="hint" data-i18n="q12_hint">Sélectionnez votre commune</p>
+                <div class="custom-input">
+                    <select id="citySelect" name="citySelect" required>
+                        <option value="" data-i18n="q12_placeholder">Choisissez votre ville...</option>
+                        <optgroup label="A">
+                            <option value="L-0">Ahn</option>
+                            <option value="L-0">Alzingen</option>
+                            <option value="L-0">Asselborn</option>
+                        </optgroup>
+                        <optgroup label="B">
+                            <option value="L-0">Bascharage</option>
+                            <option value="L-0">Beaufort</option>
+                            <option value="L-0">Bech</option>
+                            <option value="L-0">Beckerich</option>
+                            <option value="L-0">Berdorf</option>
+                            <option value="L-80">Bertrange</option>
+                            <option value="L-3">Bettembourg</option>
+                            <option value="L-0">Betzdorf</option>
+                            <option value="L-0">Bissen</option>
+                            <option value="L-0">Biwer</option>
+                            <option value="L-0">Boulaide</option>
+                            <option value="L-0">Bourscheid</option>
+                        </optgroup>
+                        <optgroup label="C">
+                            <option value="L-0">Clervaux</option>
+                            <option value="L-0">Colmar-Berg</option>
+                            <option value="L-0">Consdorf</option>
+                            <option value="L-0">Contern</option>
+                        </optgroup>
+                        <optgroup label="D">
+                            <option value="L-0">Dalheim</option>
+                            <option value="L-4">Differdange</option>
+                            <option value="L-9">Diekirch</option>
+                            <option value="L-0">Dippach</option>
+                            <option value="L-0">Dudelange</option>
+                        </optgroup>
+                        <optgroup label="E">
+                            <option value="L-6">Echternach</option>
+                            <option value="L-0">Ell</option>
+                            <option value="L-0">Erpeldange</option>
+                            <option value="L-0">Esch-sur-Sûre</option>
+                            <option value="L-40">Esch-sur-Alzette</option>
+                            <option value="L-0">Ettelbruck</option>
+                        </optgroup>
+                        <optgroup label="F-G">
+                            <option value="L-0">Feulen</option>
+                            <option value="L-0">Fischbach</option>
+                            <option value="L-0">Flaxweiler</option>
+                            <option value="L-0">Garnich</option>
+                            <option value="L-0">Goesdorf</option>
+                            <option value="L-0">Grevenmacher</option>
+                        </optgroup>
+                        <optgroup label="H-K">
+                            <option value="L-0">Heffingen</option>
+                            <option value="L-0">Hesperange</option>
+                            <option value="L-0">Hobscheid</option>
+                            <option value="L-0">Junglinster</option>
+                            <option value="L-0">Kayl</option>
+                            <option value="L-0">Kehlen</option>
+                            <option value="L-0">Kiischpelt</option>
+                            <option value="L-0">Koerich</option>
+                        </optgroup>
+                        <optgroup label="L">
+                            <option value="L-0">Larochette</option>
+                            <option value="L-0">Lenningen</option>
+                            <option value="L-82">Lintgen</option>
+                            <option value="L-0">Leudelange</option>
+                            <option value="L-0">Lorentzweiler</option>
+                            <option value="L-1">Luxembourg</option>
+                        </optgroup>
+                        <optgroup label="M">
+                            <option value="L-0">Mamer</option>
+                            <option value="L-0">Manternach</option>
+                            <option value="L-7">Mersch</option>
+                            <option value="L-75">Mertzig</option>
+                            <option value="L-0">Mertert</option>
+                            <option value="L-0">Mondercange</option>
+                            <option value="L-0">Mondorf-les-Bains</option>
+                        </optgroup>
+                        <optgroup label="N-P">
+                            <option value="L-0">Niederanven</option>
+                            <option value="L-0">Nommern</option>
+                            <option value="L-88">Pétange</option>
+                            <option value="L-0">Parc Hosingen</option>
+                        </optgroup>
+                        <optgroup label="R">
+                            <option value="L-87">Rambrouch</option>
+                            <option value="L-0">Redange</option>
+                            <option value="L-0">Remich</option>
+                            <option value="L-0">Roeser</option>
+                            <option value="L-0">Rosport</option>
+                        </optgroup>
+                        <optgroup label="S">
+                            <option value="L-0">Sanem</option>
+                            <option value="L-5">Schifflange</option>
+                            <option value="L-0">Schengen</option>
+                            <option value="L-0">Schuttrange</option>
+                            <option value="L-0">Stadtbredimus</option>
+                            <option value="L-8">Strassen</option>
+                        </optgroup>
+                        <optgroup label="T-W">
+                            <option value="L-0">Tandel</option>
+                            <option value="L-0">Troisvierges</option>
+                            <option value="L-0">Useldange</option>
+                            <option value="L-0">Vianden</option>
+                            <option value="L-0">Waldbillig</option>
+                            <option value="L-0">Walferdange</option>
+                            <option value="L-0">Weiler-la-Tour</option>
+                            <option value="L-0">Weiswampach</option>
+                            <option value="L-0">Wiltz</option>
+                            <option value="L-0">Wincrange</option>
+                            <option value="L-0">Winseler</option>
+                            <option value="L-0">Wormeldange</option>
+                        </optgroup>
+                        <optgroup label="Autre">
+                            <option value="L-0">Autre commune</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="commune-info" id="communeInfo"></div>
+                <button type="button" class="btn-prev" onclick="prevQuestion(12)">Retour</button>
+                <button type="submit" class="btn-calculate" data-i18n="btn_calculate">Calculer mes économies</button>
+            </div>
+
+        </form>
+
+        <!-- Results Section (hidden initially) -->
+        <div id="resultsSection" class="results-section" style="display: none;">
+            <h2 data-i18n="results_title">Vos Résultats Personnalisés</h2>
+            <div id="resultsContent"></div>
+
+            <div class="results-actions">
+                <a href="audit-gratuit.html" class="btn-primary" style="display: inline-block; text-decoration: none;" data-i18n="btn_book_audit">Réserver mon audit gratuit →</a>
+                <button type="button" class="btn-secondary" onclick="resetCalculator()" data-i18n="btn_restart">Faire une nouvelle simulation</button>
+            </div>
+        </div>
+
+        <!-- Ineligible Message (hidden initially) -->
+        <div id="ineligibleMessage" class="ineligible-message" style="display: none;">
+            <h2 data-i18n="ineligible_title">Malheureusement...</h2>
+            <p data-i18n="ineligible_message">Les subventions Klimabonus sont uniquement disponibles pour les propriétaires.</p>
+            <p data-i18n="ineligible_contact">Contactez-nous pour discuter d'autres options qui pourraient vous intéresser.</p>
+            <button type="button" class="btn-primary" onclick="resetCalculator()" data-i18n="btn_restart">Recommencer</button>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 ENR LUX - Votre partenaire en énergies renouvelables</p>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="subsidies.js"></script>
+    <script src="calculator.js"></script>
+</body>
+</html>

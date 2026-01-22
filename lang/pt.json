@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "home": "Início",
+    "calculator": "Calculadora",
+    "privacy": "Privacidade"
+  },
+  "hero": {
+    "title": "Calcule Suas Economias de Energia",
+    "subtitle": "Descubra quanto você pode economizar com os subsídios Klimabonus 2026 do Luxemburgo",
+    "cta": "Calcular Minhas Economias →"
+  },
+  "trust": {
+    "stat1_number": "€45,000",
+    "stat1_label": "Subsídios máximos disponíveis",
+    "stat2_number": "€12,250",
+    "stat2_label": "Pré-financiamento - Sem custos iniciais",
+    "stat3_number": "60%",
+    "stat3_label": "Economia de energia possível",
+    "icon1": "Painéis Solares",
+    "icon2": "Bombas de Calor",
+    "icon3": "Isolamento"
+  },
+  "howItWorks": {
+    "title": "Como Funciona",
+    "step1_title": "Responda às perguntas",
+    "step1_desc": "18 perguntas simples sobre sua casa e projetos de instalação",
+    "step1_time": "2 minutos",
+    "step2_title": "Receba sua estimativa",
+    "step2_desc": "Cálculo automático de subsídios e economias personalizados",
+    "step2_time": "Instantâneo",
+    "step3_title": "Obtenha uma auditoria gratuita",
+    "step3_desc": "Avaliação energética domiciliar GRATUITA (valor €300)",
+    "step3_time": "Grátis",
+    "cta": "Começar Agora"
+  },
+  "finalCta": {
+    "title": "⏰ Oferta Limitada - 7 Dias",
+    "subtitle": "Reserve sua avaliação gratuita e aproveite todos os benefícios",
+    "benefit1": "Auditoria energética domiciliar GRATUITA (valor €300)",
+    "benefit2": "Orçamento detalhado sem compromisso",
+    "benefit3": "Suporte completo para seus pedidos de subsídio",
+    "benefit4": "Lista de instaladores aprovados com pré-financiamento",
+    "benefit5": "Suporte em Français, English, Lëtzebuergesch, Português",
+    "cta": "Calcular Meus Subsídios"
+  },
+  "footer": {
+    "about_title": "mesaideenergie.info",
+    "about_text": "Seu parceiro em energias renováveis no Luxemburgo",
+    "links_title": "Links Úteis",
+    "services_title": "Serviços",
+    "service1": "Painéis fotovoltaicos",
+    "service2": "Bombas de calor",
+    "service3": "Isolamento térmico",
+    "contact_title": "Contato",
+    "contact_location": "Luxemburgo",
+    "copyright": "© 2026 mesaideenergie.info - Todos os direitos reservados"
+  }
+}

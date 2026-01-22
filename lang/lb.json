@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "home": "Heem",
+    "calculator": "Rechner",
+    "privacy": "Privatsphär"
+  },
+  "hero": {
+    "title": "Berechent Är Energiespuerungen",
+    "subtitle": "Entdeckt wéi vill Dir mat de Klimabonus 2026 Subventioune spuere kënnt",
+    "cta": "Meng Spuerunge berechnen →"
+  },
+  "trust": {
+    "stat1_number": "€45,000",
+    "stat1_label": "Maximal verfügbar Subventioune",
+    "stat2_number": "€12,250",
+    "stat2_label": "Virfinanzéierung - Keng Viirkäschte",
+    "stat3_number": "60%",
+    "stat3_label": "Méiglech Energiespuerungen",
+    "icon1": "Solarpanneauen",
+    "icon2": "Wärmepompelen",
+    "icon3": "Isolatioun"
+  },
+  "howItWorks": {
+    "title": "Wéi funktionnéiert et?",
+    "step1_title": "Äntwert op d'Froen",
+    "step1_desc": "18 einfach Froen iwwer Äert Haus an Är Installatiounsprojet",
+    "step1_time": "2 Minutten",
+    "step2_title": "Kritt Är Schätzung",
+    "step2_desc": "Automatesch Berechnungen vu personaliséierte Subventioune a Spuerungen",
+    "step2_time": "Direkt",
+    "step3_title": "Gratis Audit kréien",
+    "step3_desc": "GRATIS Energiebewäertung doheem (€300 Wäert)",
+    "step3_time": "Gratis",
+    "cta": "Elo ufänken"
+  },
+  "finalCta": {
+    "title": "⏰ Limitéiert Offer - 7 Deeg",
+    "subtitle": "Reservéiert Är gratis Evaluatioun a profitéiert vun alle Virdeeler",
+    "benefit1": "GRATIS Energieaudit doheem (€300 Wäert)",
+    "benefit2": "Detailléiert Offert ouni Verpflichtung",
+    "benefit3": "Komplett Ënnerstëtzung fir Är Subventiouns-Ufroen",
+    "benefit4": "Lëscht vun zertifizéierte Virfinanzéierungs-Installateure",
+    "benefit5": "Support op Français, English, Lëtzebuergesch, Português",
+    "cta": "Meng Subventioune berechnen"
+  },
+  "footer": {
+    "about_title": "mesaideenergie.info",
+    "about_text": "Äre Partner fir erneierbar Energien zu Lëtzebuerg",
+    "links_title": "Nëtzlech Links",
+    "services_title": "Servicer",
+    "service1": "Photovoltaik Panneauen",
+    "service2": "Wärmepompelen",
+    "service3": "Thermesch Isolatioun",
+    "contact_title": "Kontakt",
+    "contact_location": "Lëtzebuerg",
+    "copyright": "© 2026 mesaideenergie.info - All Rechter reservéiert"
+  }
+}

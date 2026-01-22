@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservez Votre Audit Énergétique Gratuit - ENR LUX</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '26087407590843893');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=26087407590843893&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <style>
+        .booking-container {
+            max-width: 700px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .booking-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .booking-header h1 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-header .urgency {
+            color: var(--error);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .booking-header .value-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-cyan) 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .booking-form {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px var(--shadow);
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section h3 {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-field {
+            margin-bottom: 1rem;
+        }
+
+        .form-field label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-field small {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        .trust-badges {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .trust-badges h4 {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .trust-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .trust-list li {
+            padding: 0.5rem 0;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .trust-list li:before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-cyan) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(37, 99, 235, 0.4);
+        }
+
+        .confirmation-section {
+            display: none;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .confirmation-section.active {
+            display: block;
+        }
+
+        .confirmation-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .confirmation-section h2 {
+            color: var(--success);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .confirmation-details {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .confirmation-details h3 {
+            color: var(--primary-blue);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .detail-value {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .booking-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container" style="justify-content: center;">
+            <div class="navbar-logo">
+                <a href="home.html">
+                    <img src="logo.png" alt="Mes Aides Energie Luxembourg" class="logo">
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="booking-container">
+        <!-- Booking Form Section -->
+        <div id="bookingFormSection">
+            <div class="booking-header">
+                <h1>Réservez Votre Audit Énergétique Gratuit</h1>
+                <p class="urgency">⏰ Places limitées: 3 audits disponibles cette semaine</p>
+                <span class="value-tag">Valeur: €300 - 100% Gratuit</span>
+            </div>
+
+            <form id="auditBookingForm" class="booking-form">
+                <!-- Contact Information -->
+                <div class="form-section">
+                    <h3>📋 Informations de Contact</h3>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="firstName">Prénom *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="lastName">Nom *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="phone">Téléphone *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+352" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="form-section">
+                    <h3>📍 Adresse de l'Audit</h3>
+
+                    <div class="form-field">
+                        <label for="street">Rue et numéro *</label>
+                        <input type="text" id="street" name="street" placeholder="12 Rue de la Liberté" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="postalCode">Code postal *</label>
+                            <input type="text" id="postalCode" name="postalCode" placeholder="L-1234" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="city">Ville *</label>
+                            <select id="city" name="city" required>
+                                <option value="">Choisissez...</option>
+                                <option value="Luxembourg">Luxembourg</option>
+                                <option value="Esch-sur-Alzette">Esch-sur-Alzette</option>
+                                <option value="Differdange">Differdange</option>
+                                <option value="Dudelange">Dudelange</option>
+                                <option value="Pétange">Pétange</option>
+                                <option value="Sanem">Sanem</option>
+                                <option value="Hesperange">Hesperange</option>
+                                <option value="Bettembourg">Bettembourg</option>
+                                <option value="Schifflange">Schifflange</option>
+                                <option value="Ettelbruck">Ettelbruck</option>
+                                <option value="Diekirch">Diekirch</option>
+                                <option value="Strassen">Strassen</option>
+                                <option value="Bertrange">Bertrange</option>
+                                <option value="Mamer">Mamer</option>
+                                <option value="Mersch">Mersch</option>
+                                <option value="Autre">Autre commune</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Availability -->
+                <div class="form-section">
+                    <h3>📅 Disponibilités</h3>
+
+                    <div class="form-field">
+                        <label for="preferredDate">Date souhaitée *</label>
+                        <input type="date" id="preferredDate" name="preferredDate" required>
+                        <small>L'audit dure environ 1h30</small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="timeSlot">Créneau horaire préféré *</label>
+                        <select id="timeSlot" name="timeSlot" required>
+                            <option value="">Choisissez...</option>
+                            <option value="morning">Matin (9h-12h)</option>
+                            <option value="afternoon">Après-midi (14h-17h)</option>
+                            <option value="flexible">Flexible</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Project Details -->
+                <div class="form-section">
+                    <h3>💡 Votre Projet (Optionnel)</h3>
+
+                    <div class="form-field">
+                        <label for="projectDetails">Décrivez brièvement ce qui vous intéresse</label>
+                        <textarea id="projectDetails" name="projectDetails" placeholder="Ex: Panneaux solaires, pompe à chaleur, isolation..."></textarea>
+                        <small>Cela nous aidera à mieux préparer votre audit</small>
+                    </div>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="trust-badges">
+                    <h4>Ce qui est inclus dans votre audit gratuit:</h4>
+                    <ul class="trust-list">
+                        <li>Évaluation complète de votre maison par un technicien certifié</li>
+                        <li>Mesures précises et diagnostic thermique</li>
+                        <li>Recommandations personnalisées adaptées à votre situation</li>
+                        <li>Devis détaillé et transparent sur place</li>
+                        <li>Accompagnement complet pour les démarches administratives</li>
+                        <li>100% gratuit et sans engagement</li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Réserver Mon Audit Gratuit →
+                </button>
+            </form>
+        </div>
+
+        <!-- Confirmation Section (Hidden initially) -->
+        <div id="confirmationSection" class="confirmation-section">
+            <div class="confirmation-icon">✅</div>
+            <h2>Audit Réservé!</h2>
+            <p style="font-size: 1.1rem; color: var(--text-gray); margin-bottom: 2rem;">
+                Votre audit énergétique est confirmé. Vous recevrez un email de confirmation sous quelques minutes.
+            </p>
+
+            <div class="confirmation-details">
+                <h3>Détails de votre rendez-vous:</h3>
+                <div class="detail-row">
+                    <span class="detail-label">📅 Date:</span>
+                    <span class="detail-value" id="confirmedDate">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">🕐 Horaire:</span>
+                    <span class="detail-value" id="confirmedTime">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">📍 Adresse:</span>
+                    <span class="detail-value" id="confirmedAddress">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">📧 Email:</span>
+                    <span class="detail-value" id="confirmedEmail">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">📱 Téléphone:</span>
+                    <span class="detail-value" id="confirmedPhone">-</span>
+                </div>
+            </div>
+
+            <div class="trust-badges">
+                <h4>Et maintenant?</h4>
+                <ul class="trust-list">
+                    <li>Vous recevrez un email de confirmation dans quelques minutes</li>
+                    <li>Notre technicien vous contactera 24h avant le rendez-vous</li>
+                    <li>Préparez vos factures d'énergie récentes si possible</li>
+                    <li>L'audit durera environ 1h30</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <a href="home.html" class="btn-primary" style="display: inline-block; text-decoration: none; padding: 1rem 2rem;">
+                    Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Mes Aides Energie Luxembourg - Votre partenaire en énergies renouvelables</p>
+    </footer>
+
+    <script>
+        // Set minimum date to 2 days from now
+        const today = new Date();
+        today.setDate(today.getDate() + 2);
+        const minDate = today.toISOString().split('T')[0];
+        document.getElementById('preferredDate').min = minDate;
+
+        // Handle form submission
+        document.getElementById('auditBookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Collect form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+
+            // Show confirmation
+            displayConfirmation(data);
+
+            // Facebook Pixel: Track audit booking completion
+            if (typeof fbq !== 'undefined') {
+                fbq('track', 'Purchase', {
+                    value: 300, // Value of free audit
+                    currency: 'EUR',
+                    content_name: 'Free Audit Booked'
+                });
+            }
+
+            // TODO: Send to n8n webhook for email automation
+            // sendToN8N(data);
+        });
+
+        function displayConfirmation(data) {
+            // Hide form, show confirmation
+            document.getElementById('bookingFormSection').style.display = 'none';
+            document.getElementById('confirmationSection').classList.add('active');
+
+            // Populate confirmation details
+            const date = new Date(data.preferredDate);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('confirmedDate').textContent = date.toLocaleDateString('fr-FR', options);
+
+            const timeSlots = {
+                'morning': 'Matin (9h-12h)',
+                'afternoon': 'Après-midi (14h-17h)',
+                'flexible': 'Flexible'
+            };
+            document.getElementById('confirmedTime').textContent = timeSlots[data.timeSlot];
+
+            document.getElementById('confirmedAddress').textContent =
+                `${data.street}, ${data.postalCode} ${data.city}`;
+
+            document.getElementById('confirmedEmail').textContent = data.email;
+            document.getElementById('confirmedPhone').textContent = data.phone;
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Optional: Send data to n8n webhook
+        function sendToN8N(data) {
+            fetch('YOUR_N8N_WEBHOOK_URL', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => console.log('Booking sent to n8n:', result))
+            .catch(error => console.error('Error:', error));
+        }
+    </script>
+</body>
+</html>

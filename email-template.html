@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votre Rapport Personnalisé ENR LUX</title>
+    <style>
+        /* Email-safe CSS */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        .header {
+            background: linear-gradient(135deg, #2d8f3c 0%, #1a5f28 100%);
+            color: #ffffff;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+        .header p {
+            margin: 0;
+            font-size: 16px;
+            opacity: 0.95;
+        }
+        .content {
+            padding: 30px 20px;
+        }
+        .greeting {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .summary-box {
+            background-color: #f5f7fa;
+            border-left: 4px solid #2d8f3c;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .summary-box h3 {
+            margin: 0 0 10px 0;
+            color: #2d8f3c;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        .summary-label {
+            color: #666666;
+        }
+        .summary-value {
+            font-weight: bold;
+            color: #1a5f28;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #2d8f3c 0%, #4caf50 100%);
+            color: #ffffff;
+            padding: 30px 20px;
+            text-align: center;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        .highlight-box h2 {
+            margin: 0 0 10px 0;
+            font-size: 32px;
+        }
+        .highlight-box p {
+            margin: 5px 0;
+            font-size: 18px;
+        }
+        .subsidy-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .subsidy-table th {
+            background-color: #2d8f3c;
+            color: #ffffff;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        .subsidy-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .subsidy-table tr:last-child td {
+            border-bottom: none;
+        }
+        .prefinancing-box {
+            background-color: #fff3e0;
+            border: 2px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .prefinancing-box h3 {
+            color: #ff9800;
+            margin: 0 0 10px 0;
+        }
+        .cta-box {
+            background-color: #2d8f3c;
+            color: #ffffff;
+            padding: 30px 20px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .cta-box h3 {
+            margin: 0 0 15px 0;
+            font-size: 24px;
+        }
+        .cta-box ul {
+            text-align: left;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .cta-box li {
+            margin: 10px 0;
+            line-height: 1.8;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #ff9800;
+            color: #ffffff;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+        .footer {
+            background-color: #f5f7fa;
+            padding: 30px 20px;
+            text-align: center;
+            color: #666666;
+            font-size: 14px;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+        .divider {
+            height: 2px;
+            background-color: #e0e0e0;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Votre Rapport Personnalisé ENR LUX</h1>
+            <p>Économisez {{TOTAL_SAVINGS}}€/an</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Greeting -->
+            <div class="greeting">
+                Bonjour <strong>{{FIRST_NAME}}</strong>,
+            </div>
+
+            <p>
+                Merci d'avoir utilisé notre calculateur d'économies d'énergie!<br>
+                Voici votre rapport détaillé basé sur vos réponses.
+            </p>
+
+            <!-- Your Situation -->
+            <div class="summary-box">
+                <h3>🏠 Votre Situation</h3>
+                <div class="summary-item">
+                    <span class="summary-label">Type de bâtiment:</span>
+                    <span class="summary-value">{{PROPERTY_TYPE}}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Âge du bâtiment:</span>
+                    <span class="summary-value">{{BUILDING_AGE}}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Dépenses énergétiques:</span>
+                    <span class="summary-value">{{CURRENT_ENERGY_COST}}€/an</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Commune:</span>
+                    <span class="summary-value">{{COMMUNE_NAME}}</span>
+                </div>
+            </div>
+
+            <!-- Highlight: Total Results -->
+            <div class="highlight-box">
+                <h2>{{TOTAL_SUBSIDIES}}€</h2>
+                <p><strong>Total des Subventions Disponibles</strong></p>
+                <p style="margin-top: 20px; font-size: 24px;">{{TOTAL_SAVINGS}}€/an</p>
+                <p><strong>Économies Annuelles Estimées</strong></p>
+            </div>
+
+            <!-- Pre-financing (if applicable) -->
+            <div class="prefinancing-box" style="display: {{PREFINANCING_DISPLAY}};">
+                <h3>🎉 NOUVEAU 2026: Préfinancement Disponible!</h3>
+                <p style="margin: 10px 0;">
+                    <strong style="font-size: 24px; color: #ff9800;">{{PREFINANCING_AMOUNT}}€</strong>
+                </p>
+                <p>
+                    <strong>Vous n'avez plus besoin d'avancer les fonds!</strong><br>
+                    Cette somme sera déduite directement de votre facture d'installation par votre installateur agréé.
+                </p>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Detailed Subsidies -->
+            <h3 style="color: #2d8f3c; margin-bottom: 15px;">📊 Détail des Subventions</h3>
+
+            <table class="subsidy-table">
+                <thead>
+                    <tr>
+                        <th>Installation</th>
+                        <th>Subvention État</th>
+                        <th>Subvention Commune</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{SUBSIDY_ROWS}}
+                </tbody>
+            </table>
+
+            <!-- Example rows for template:
+            <tr>
+                <td>Panneaux solaires (10 kWp)</td>
+                <td>12,500€</td>
+                <td>6,250€</td>
+                <td><strong>18,750€</strong></td>
+            </tr>
+            -->
+
+            <div class="divider"></div>
+
+            <!-- Savings Breakdown -->
+            <div class="summary-box">
+                <h3>💰 Économies Annuelles</h3>
+                <div class="summary-item">
+                    <span class="summary-label">Panneaux photovoltaïques:</span>
+                    <span class="summary-value">-{{SOLAR_SAVINGS}}€/an</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Pompe à chaleur:</span>
+                    <span class="summary-value">-{{HEAT_PUMP_SAVINGS}}€/an</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Isolation:</span>
+                    <span class="summary-value">-{{INSULATION_SAVINGS}}€/an</span>
+                </div>
+                <div class="summary-item" style="border-top: 2px solid #2d8f3c; margin-top: 10px; padding-top: 10px;">
+                    <span class="summary-label"><strong>TOTAL ÉCONOMIES:</strong></span>
+                    <span class="summary-value" style="font-size: 20px; color: #4caf50;">{{TOTAL_SAVINGS}}€/an</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Nouveau coût énergétique:</span>
+                    <span class="summary-value">{{NEW_ENERGY_COST}}€/an</span>
+                </div>
+            </div>
+
+            <!-- Topup Social (if applicable) -->
+            <div class="summary-box" style="display: {{TOPUP_DISPLAY}}; background-color: #e3f2fd; border-left-color: #2196f3;">
+                <h3 style="color: #2196f3;">💡 Topup Social Possible</h3>
+                <p>
+                    Votre revenu pourrait vous rendre éligible au <strong>Topup Social Klimabonus</strong>.<br>
+                    Aide supplémentaire possible: <strong style="font-size: 20px;">{{TOPUP_AMOUNT}}€</strong>
+                </p>
+                <p style="font-size: 14px; color: #666; margin-top: 10px;">
+                    Sous réserve d'éligibilité. Demande séparée à effectuer auprès du Ministère du Logement dans les 2 ans suivant votre demande Klimabonus.
+                </p>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="cta-box">
+                <h3>⏰ OFFRE LIMITÉE - 7 JOURS</h3>
+                <p style="font-size: 16px; margin: 15px 0;">
+                    Réservez votre évaluation gratuite avant le <strong>{{DEADLINE_DATE}}</strong> et recevez:
+                </p>
+                <ul>
+                    <li>✓ Audit énergétique à domicile OFFERT (valeur €300)</li>
+                    <li>✓ Devis détaillé sans engagement</li>
+                    <li>✓ Accompagnement complet pour vos demandes de subventions</li>
+                    <li>✓ Liste des installateurs agréés au préfinancement</li>
+                </ul>
+                <a href="{{BOOKING_LINK}}" class="cta-button">RÉSERVER MON ÉVALUATION GRATUITE</a>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Next Steps -->
+            <h3 style="color: #2d8f3c;">📍 Prochaines Étapes</h3>
+            <ol style="line-height: 2; color: #666;">
+                <li>Cliquez sur le bouton ci-dessus pour choisir votre créneau</li>
+                <li>Un de nos conseillers viendra chez vous gratuitement</li>
+                <li>Nous vous aidons avec toutes les démarches administratives</li>
+                <li>Installation par des professionnels certifiés</li>
+                <li>Vous commencez à économiser dès le premier mois!</li>
+            </ol>
+
+            <!-- Contact Info -->
+            <div class="summary-box" style="background-color: #f5f7fa; border: none;">
+                <h3>Des questions?</h3>
+                <p>
+                    📞 Téléphone: <strong>{{COMPANY_PHONE}}</strong><br>
+                    📧 Email: <strong>{{COMPANY_EMAIL}}</strong><br>
+                    🌐 Web: <strong>{{COMPANY_WEBSITE}}</strong>
+                </p>
+                <p style="margin-top: 15px; color: #666; font-size: 14px;">
+                    Ou répondez directement à cet email - nous sommes là pour vous aider!
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>À très bientôt,</strong></p>
+            <p><strong>L'équipe ENR LUX</strong></p>
+            <p>🌱 Votre partenaire en énergies renouvelables</p>
+            <div style="margin: 20px 0; height: 1px; background-color: #e0e0e0;"></div>
+            <p style="font-size: 12px; color: #999;">
+                P.S. - Ne ratez pas le préfinancement 2026: C'est le meilleur moment pour passer au solaire sans avancer un centime!
+            </p>
+            <div style="margin: 20px 0; height: 1px; background-color: #e0e0e0;"></div>
+            <p style="font-size: 12px; color: #999;">
+                © 2026 ENR LUX - Tous droits réservés<br>
+                {{COMPANY_ADDRESS}}
+            </p>
+            <p style="font-size: 11px; color: #aaa; margin-top: 15px;">
+                Vous recevez cet email car vous avez utilisé notre calculateur d'économies d'énergie.<br>
+                Les montants indiqués sont des estimations basées sur les informations fournies et les taux officiels Klimabonus 2026.
+            </p>
+        </div>
+
+    </div>
+</body>
+</html>
